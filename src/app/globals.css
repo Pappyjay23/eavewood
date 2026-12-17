@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/*
+ * Scaffold placeholder base styles only.
+ * Stage 2 replaces these with the approved colour, type and motion tokens.
+ */
+:root {
+  --placeholder-ink: #1c1a17;
+  --placeholder-paper: #f4efe6;
+  --placeholder-muted: #b9b1a5;
+}
+
+html {
+  background: var(--placeholder-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--placeholder-ink);
+  color: var(--placeholder-paper);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
