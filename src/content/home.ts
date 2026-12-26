@@ -4,6 +4,10 @@
  * are Stage 3 canon drafts signed off with the frames).
  */
 
+import { selectedWorkProjects } from "./work";
+
+export type { WorkProject } from "./work";
+
 export const heroImageAlt =
   "Contemporary lakeside house at night — cantilevered concrete and glass volumes lit warmly from within and mirrored in still dark water.";
 
@@ -36,93 +40,11 @@ export const homeContent = {
     lead: "Eavewood is an international architecture studio. We design cultural, civic, residential and pavilion buildings with exacting craft and human warmth.",
   },
 
-  /** 02 · Selected work (Daylight) — four projects, image-led. */
+  /** 02 · Selected work (Daylight) — curated four from the shared work canon. */
   work: {
     index: "02",
     label: "Selected work",
-    projects: [
-      {
-        slug: "northlight-hall",
-        index: "01",
-        title: ["Northlight", "Hall"],
-        sideLabel: "Civic",
-        tag: "In development",
-        meta: "Civic & cultural — Atlantic coast",
-        year: "2027",
-        tone: "light",
-        visual: "northlight",
-        alt: "Northlight Hall at dusk — twin white concrete wings arc over two glass drums, reflected in a still mirror pool.",
-        href: "/work/northlight-hall",
-        note: "A civic hall in development: twin ivory concrete wings arc over two glass drums, opening a mirrored court to northern light.",
-        facts: [
-          { label: "Program", value: "Civic & cultural" },
-          { label: "Location", value: "Atlantic coast" },
-          { label: "Year", value: "2027" },
-          { label: "Status", value: "In development" },
-        ],
-      },
-      {
-        slug: "solstice-hall",
-        index: "02",
-        title: ["Solstice", "Hall"],
-        sideLabel: "Culture",
-        tag: "In development",
-        meta: "Civic & cultural — Estuary",
-        year: "2028",
-        tone: "dark",
-        visual: "bronzeHall",
-        alt: "Solstice Hall at blue hour — a sweeping bronze crown roof lifted on four sculpted ivory supports above a glowing glass foyer and reflecting pool.",
-        href: "/work/solstice-hall",
-        note: "A concert hall in development: a single sweeping bronze crown lifted on four sculpted ivory supports above a glowing glass foyer.",
-        facts: [
-          { label: "Program", value: "Civic & cultural" },
-          { label: "Location", value: "Estuary" },
-          { label: "Year", value: "2028" },
-          { label: "Status", value: "In development" },
-        ],
-      },
-      {
-        slug: "ashgrove-retreat",
-        index: "03",
-        title: ["Ashgrove", "Retreat"],
-        sideLabel: "Hospitality",
-        tag: "Completed 2024",
-        meta: "Hospitality — Garden",
-        year: "2024",
-        tone: "light",
-        visual: "interior",
-        alt: "Ashgrove Retreat interior — a double-height living hall in board-formed concrete and oak, crossed by a shaft of skylight above a curved bouclé sofa and travertine table.",
-        href: "/work/ashgrove-retreat",
-        note: "A garden retreat of board-formed concrete and oak — one skylit living hall holding the day’s light.",
-        facts: [
-          { label: "Program", value: "Hospitality" },
-          { label: "Location", value: "Garden" },
-          { label: "Year", value: "2024" },
-          { label: "Status", value: "Completed 2024" },
-        ],
-      },
-      {
-        slug: "highwater-tower",
-        index: "04",
-        title: ["Highwater", "Tower"],
-        sideLabel: "Commercial",
-        tag: "In development",
-        meta: "Commercial & hospitality — Harbour",
-        year: "2028",
-        tone: "dark",
-        visual: "tower",
-        alt: "Highwater Tower at nightfall — a 320-metre fluted ivory and bronze tower with a glowing elliptical sky-garden void and lantern crown, reflected in a still pool.",
-        href: "/work/highwater-tower",
-        note: "A 320 m harbour tower: fluted ivory-and-bronze wings flare around a luminous sky garden and gather into a lantern crown.",
-        facts: [
-          { label: "Program", value: "Commercial & hospitality" },
-          { label: "Location", value: "Harbour" },
-          { label: "Year", value: "2028" },
-          { label: "Status", value: "In development" },
-          { label: "Height", value: "320 m" },
-        ],
-      },
-    ],
+    projects: selectedWorkProjects,
   },
 
   /** 03 · The hand at work (Daylight — quiet monograph) */
@@ -217,4 +139,3 @@ export const homeContent = {
   },
 } as const;
 
-export type WorkProject = (typeof homeContent.work.projects)[number];

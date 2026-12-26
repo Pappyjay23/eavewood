@@ -3,23 +3,30 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import ashgroveRetreat from "@/assets/work-ashgrove-retreat.jpg";
+import coveHouse from "@/assets/work-cove-house.jpg";
 import highwaterTower from "@/assets/work-highwater-tower.jpg";
 import northlightHall from "@/assets/work-northlight-hall.jpg";
 import solsticeHall from "@/assets/work-solstice-hall.jpg";
+import tidecliffHouse from "@/assets/work-tidecliff-house.jpg";
+import windwardTower from "@/assets/work-windward-tower.jpg";
 import type { WorkProject } from "@/content/home";
 
 type ProjectVisualProps = {
   project: WorkProject;
-  /** card = full-bleed Selected Work plate; preview = dialog media / morph shell */
-  variant?: "card" | "preview";
+  /**
+   * card = full-bleed Selected Work plate; preview = dialog media / morph
+   * shell; plate = uncropped 4:5 Work register / project page plate.
+   */
+  variant?: "card" | "preview" | "plate";
   /** True where a surrounding control or shell already names the image. */
   decorative?: boolean;
 };
 
 /**
- * The four Selected Work plates — one source for the full-bleed index tiles
- * and the preview dialog. Each visual carries its own focal point so the tall
- * narrow cards and the landscape mobile preview keep the architecture centred.
+ * The seven work plates — one source for the full-bleed Selected Work tiles,
+ * the preview dialog and the Work register. Each visual carries focal points
+ * for the tall narrow cards and landscape mobile preview; the 4:5 Work plate
+ * stays uncropped.
  */
 const VISUALS: Record<
   WorkProject["visual"],
@@ -45,6 +52,21 @@ const VISUALS: Record<
     cardPos: "object-[50%_50%]",
     previewPos: "object-[50%_8%]",
   },
+  cove: {
+    src: coveHouse,
+    cardPos: "object-[50%_50%]",
+    previewPos: "object-[50%_45%]",
+  },
+  windward: {
+    src: windwardTower,
+    cardPos: "object-[50%_50%]",
+    previewPos: "object-[50%_35%]",
+  },
+  tidecliff: {
+    src: tidecliffHouse,
+    cardPos: "object-[50%_50%]",
+    previewPos: "object-[50%_45%]",
+  },
 };
 
 export function ProjectVisual({
@@ -54,6 +76,7 @@ export function ProjectVisual({
 }: ProjectVisualProps) {
   const visual = VISUALS[project.visual];
   const preview = variant === "preview";
+  const plate = variant === "plate";
   const a11y = decorative
     ? ({ "aria-hidden": true } as const)
     : ({ role: "img", "aria-label": project.alt } as const);
@@ -68,9 +91,17 @@ export function ProjectVisual({
         sizes={
           preview
             ? "(max-width: 1023px) 100vw, 700px"
-            : "(max-width: 1023px) 82vw, 520px"
+            : plate
+              ? "(max-width: 1023px) 360px, 460px"
+              : "(max-width: 1023px) 82vw, 520px"
         }
-        className={`object-cover ${preview ? visual.previewPos : visual.cardPos}`}
+        className={`object-cover ${
+          plate
+            ? "object-center"
+            : preview
+              ? visual.previewPos
+              : visual.cardPos
+        }`}
       />
     </div>
   );
