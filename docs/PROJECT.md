@@ -73,7 +73,7 @@ Living brief, canon and contract for the Eavewood website. Authoritative source 
 | `/work` | **Selected Work** — architectural register/plate (typographic index, metadata, hover/focus imagery — not a card grid). 4–5 projects. |
 | `/work/[slug]` | **Project chapters** — **3 flagship case studies** + **1–2 compact project pages**: brief, narrative, drawings/diagrams, image sequences, detail moment, facts, next-project handoff. |
 | `/studio` | **Studio** — philosophy, method, team/people, consistent invented facts (founded, countries, works, capabilities); no real third-party names or endorsements. |
-| `/contact` | **Contact** — closing invitation, studio email (in-universe placeholder, flagged) and copy-address interaction; no form backend. |
+| `/contact` | **Contact** — closing invitation, studio address (`studio@eavewood.com`, in-universe; domain/forwarding tracked internally) and copy-address interaction; no form backend. |
 | `404` | **Designed state** — composed "missing drawing" moment; links home + index (Work / Studio / Contact). |
 
 No Journal/Notes, Services or individual people pages. Optional extras require an explicit decision.
@@ -88,13 +88,13 @@ No Journal/Notes, Services or individual people pages. Optional extras require a
 | `/work` | Show breadth as an architectural register | Headline/intro line; register labels; 4–5 projects with program, location, year, status; hover/focus microcopy; metadata; alt text | AI drafts → user approves | Not started (Stage 3) |
 | `/work/[slug]` | Prove craft + warmth in chapters | 3 flagship + 1–2 compact: facts (name, location, year, program, status, client type, size), brief, narrative, drawing captions/annotations, closing line, next-project link, metadata, alt text | AI drafts → user approves | Not started (Stage 3) |
 | `/studio` | Real-practice weight — method and people | Philosophy/manifesto; approach/method; small named team; consistent invented facts; capabilities; no real third-party names | AI drafts → user approves | Not started (Stage 3) |
-| `/contact` | Calm, confident close | Invitation line; studio email (flagged placeholder); copy-address microcopy; response note; metadata | AI drafts → user approves | Not started (Stage 3) |
+| `/contact` | Calm, confident close | Invitation line; studio address (`studio@eavewood.com`); copy-address microcopy; response note; metadata | AI drafts → user approves | Not started (Stage 3) |
 | `404` | In-world dead end | Short missing-drawing line; links home/work | AI drafts → user approves | Built + approved 26 Dec 2026 |
 | Global | Identity & wayfinding | Nav/footer labels; aria/focus copy; metadata patterns; OG 1200×630; icons; `themeColor`; footer line | AI drafts → user approves | Not started (Stage 3) |
 
 ### Content readiness & canon to invent (Stage 3)
 
-- Studio story and founding year; small named team; principles/method; 4–5 project identities (names, locations worldwide, typologies, years, statuses, facts); studio numbers/capabilities; contact email (flagged placeholder until a real inbox exists).
+- Studio story and founding year; small named team; principles/method; 4–5 project identities (names, locations worldwide, typologies, years, statuses, facts); studio numbers/capabilities; studio contact address (`studio@eavewood.com`; domain/forwarding tracked internally until pre-launch).
 - **Final proofread:** AI copy edit + user sign-off before ship.
 - **Claims:** invented studio/project facts are allowed and must stay internally consistent. No real institution/person endorsements, no real award names or press logos, no real people as clients/testimonials.
 
@@ -193,13 +193,13 @@ Consolidates the approved Stage 2 direction (2A/2B synthesis, 2C v6 Home anchor,
 | `/work/[slug]` flagship (×3) | **Night** hero & opening scene → **Daylight** project-book spreads (plans/sections/axon, text) → **Night** warm-interior moment → **Daylight** detail & facts plates → **Night** next-project close |
 | `/work/[slug]` compact (×1–2) | **Night** hero → **Daylight** single spread (one drawing + facts) → optional **Night** warm-interior plate → **Night** next-project close |
 | `/studio` | **Night** throughout — warm studio/interior imagery + `--warm-light`; facts row |
-| `/contact` | **Night** — quiet close; invitation, flagged email, copy-address interaction |
+| `/contact` | **Night** — quiet close; invitation, studio address, copy-address interaction |
 | `404` | **Night** — composed "missing drawing" plate; no jokes |
 
 - **Seams:** register changes only at a full-width section seam (or at a framed white plate inside Daylight). A register never flips inside a running component. Sections carry `data-register="night|daylight"`; every component consumes the semantic roles (`--surface`, `--surface-raised`, `--text-strong`, `--text-ui`, `--text-muted`, `--accent`, `--action-bg`, `--hairline-role`, `--veil-h/v-role`, `--fade-role`, `--warm-light-role`, `--focus-ring`) — **no hex values in components**.
 - **Seam treatment:** hard horizontal seam on the ground colour; a Night scene may bottom-fade to `--surface` via `--fade-role` so the next section lands on pure black / near-white. No diagonal wipes, no blending Night into Daylight (no beige or blue mid-tones).
 - **Warm interior moments** exist only in Night sections: image-led, optional `--warm-light` radial amber wash above the ground, amber accent retained — no third dark theme.
-- **Footer (global):** a Night block on every route — masthead + navigation + invitation + placeholder email + studio line + copyright, hairline top. On Night routes it merges; on Daylight routes (Work index) it is the deliberate return to black.
+- **Footer (global):** a Night block on every route — masthead + navigation + invitation + studio address + studio line + copyright, hairline top. On Night routes it merges; on Daylight routes (Work index) it is the deliberate return to black.
 - Daylight imagery is always framed by white plates, never full-bleed into Daylight.
 
 #### 2. Grid, layout & spacing
@@ -258,7 +258,7 @@ Consolidates the approved Stage 2 direction (2A/2B synthesis, 2C v6 Home anchor,
 - **Tags/eyebrows:** amber (Night) / bronze (Daylight) micro caps; tag above title.
 - **Focus & links:** visible 2px accent ring everywhere (amber on Night, bronze on Daylight), 2px offset, never removed; copy links underlined.
 - **Header (64px):** Night over scenes — wash `rgba(11,11,11,.72)` + blur 12px, hairline white .12; masthead left + amber dot; nav right (UI, hover amber); pill right. Daylight pages — near-white wash `rgba(246,246,243,.86)` + blur 12px, hairline ink .12; ink masthead, ink nav (hover bronze), ink pill. Mobile: compact masthead + menu button; menu opens as a full-screen **Night** panel (near-black, cream masthead, large nav list, contact link) on every route.
-- **Footer:** Night block as §1; masthead (small) or wordmark (large), nav, invitation line, flagged placeholder email, studio line `Buildings held in light, water and time.` (working copy until Stage 3 canon), copyright.
+- **Footer:** Night block as §1; masthead (small) or wordmark (large), nav, invitation line, studio address, studio line `Buildings held in light, water and time.` (working copy until Stage 3 canon), copyright.
 - **Icons:** inline SVG line icons only — arrow →, play disc, menu, close, copy; consistent 1.5px stroke; no icon fonts or third-party icon sets.
 
 #### 7. Motion intent
@@ -328,14 +328,14 @@ Reference material stays in local `references/` only — never committed, never 
 - **Brand & browser identity:** exact Eavewood casing; wordmark/monogram/favicon crisp at 16/32px (no default framework icon); title/description/`themeColor`; OG 1200×630 with alt; consistency across header, footer, metadata, README and microcopy.
 - **Motion:** transform/opacity only; no layout or filter animation; scroll choreography scrubbed and reversible — never snapping or hijacking; GSAP/ScrollTrigger/SplitText cleaned up; offscreen/hidden loops paused; smooth on low-power/mobile; composed reduced-motion equivalent.
 - **Performance:** meet CWV, Lighthouse and weight budgets; optimised images with explicit aspect containers; priority/preload hero media; below-fold lazy; throttled mobile + real-device/cross-browser spot checks.
-- **Security/privacy/legal:** no secrets in repo or client; no analytics/cookies/PII; provenance and rights in `docs/ASSETS.md`; invented claims internally consistent; no real third-party endorsements; placeholder email tracked and non-misleading.
+- **Security/privacy/legal:** no secrets in repo or client; no analytics/cookies/PII; provenance and rights in `docs/ASSETS.md`; invented claims internally consistent; no real third-party endorsements; in-universe studio address tracked internally for pre-launch domain/forwarding and never routed to a third party.
 - **Docs & hygiene:** `AGENTS.md`, `docs/PROJECT.md`, `docs/ASSETS.md` current; `/references/` gitignored; `references/REFERENCES.md` local-only; deviations listed.
 - **Ship gate:** live URL serves the latest build; OG image and icon URLs return 200; README with pitch, hero screenshot, live link, stack and commands; repo About set; post-ship retro and taste note.
 
 ## 9. Legal, privacy & licensing
 
 - **Fictional studio, presented in-universe:** invented facts, people, projects and clients are allowed and kept internally consistent. **No** fabricated endorsements tied to real institutions or real people — no real award names, press logos, or real individuals as clients/testimonials.
-- **Contact:** no form backend, no analytics/cookies/trackers, no PII collected. The studio email is an in-universe placeholder flagged in `docs/ASSETS.md` until a real domain/inbox exists; it must never route to a real third party's inbox.
+- **Contact:** no form backend, no analytics/cookies/trackers, no PII collected. The studio address is `studio@eavewood.com`, presented in-universe without a visible placeholder caveat; domain registration and `studio@` forwarding are tracked internally in `docs/ASSETS.md` and must be confirmed or swapped to an owned inbox before public launch. It must never route to a real third party's inbox.
 - **Assets:** AI-generated imagery + code-built drawings; licensed stock only as sparing secondary texture, with licences/provenance recorded in `docs/ASSETS.md`.
 - **Fonts:** web-licensed (open-source preferred) and recorded in `docs/ASSETS.md`.
 - **Secrets:** none client-side, none in repo. **Repo licence:** Open — decide at ship.
@@ -413,6 +413,8 @@ Reference material stays in local `references/` only — never committed, never 
 
 - **2026-12-26 (later still) - Preview prev/next soft directional crossfade:** follow-up on the preview dialog: replace the abrupt single-image opacity bump with four stacked, eagerly loaded preview plates and a direction-aware crossfade (outgoing opacity 1→0, x opposite the step −16px, scale 1→1.018 over 0.42s; incoming from +22px, opacity 0→1, scale 1.03→1 over 0.56s at +0.05s; detail copy fades y 10→0 over 0.34s at +0.06s; counter opacity settle). Setup runs in `useLayoutEffect`, all timeline completion normalizes layers, rapid clicks/keys kill and retarget cleanly, closing mid-swap is safe, reduced motion swaps instantly. Verified at 1440×900 and 390×844 (step Next/Previous, wrap, arrows, repeated rapid steps, immediate step during opening, close mid-swap, reduced): all four preview images eager/complete, computed mid-state opacities/transforms confirm true crossfade, final active layer opacity 1 and others 0, focus/inert/scroll lock unchanged, zero console errors; lint/typecheck/build green; prod refreshed on 3100. Files: `work-preview.tsx`, `project-visuals.tsx`, docs updated.
 
+- **2026-12-26 (later) - Contact copy cleanup:** removed the visible placeholder caveats from the Home invitation (`home.ts` `invitation.mail` = `studio@eavewood.com`, lowercase address styling) and footer (`site.ts` note removed, `site-footer.tsx` no note line; `mailto:studio@eavewood.com` kept). The address is now presented as the in-universe studio contact; domain registration / inbox forwarding remains an internal pre-launch task tracked in docs only. No form backend, no analytics/cookies/PII.
+
 ## 11. Deviations
 
 - **17 Dec 2026 — folder rename workaround:** the original `architectural-studio` folder could not be renamed in place (locked by a running process). Created `eavewood` alongside it, moved the session and scaffolded there. As of scaffold close, the empty old `architectural-studio` folder remains locked by the host process and needs one-time removal once released. The final slug, package name and session directory are `eavewood` — no later renaming.
@@ -427,6 +429,6 @@ Reference material stays in local `references/` only — never committed, never 
 - **Wordmark, monogram, favicon/app icons, OG card, usage guardrails** → Stage 2E; final Visual Contract → Stage 2F.
 - **Project canon, team names, studio facts, tagline, full copy** (replacing visualisation working copy such as the v5 headline, caption, note, nav/CTA labels and `Stillwater House`) → Stage 3 (AI drafts; user approves).
 - **Social handles verification** + domain registration decision (`eavewood.com` / `.studio` / `.design` free at 17 Dec 2026 check) → before public deploy.
-- **Contact placeholder email** → finalise before public deploy.
+- **Studio domain / `studio@eavewood.com` forwarding** → register `eavewood.com` + forward `studio@` to a real inbox, or swap to an owned address before public deploy (UI already shows the address cleanly with no placeholder caveat).
 - **Repo licence** → decide at ship.
 - **GitHub remote + Vercel deploy** → not created yet (local git only; CI workflow ready). Create at ship — requires the user's GitHub/Vercel accounts and domain decision.

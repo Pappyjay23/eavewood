@@ -65,5 +65,6 @@ Location: `references/` (gitignored).
 - [x] Font licences recorded (OFL texts + CSS provenance in `references/stage-2/tokens/fonts/`); fonts self-hosted via `next/font/local` with metric-adjusted fallbacks (Stage 3 wiring).
 - [x] AI imagery provenance logged for served imagery (hero layers, Selected Work plates, derived composites); stock unused.
 - [ ] Remaining Flow imagery for future pages still queued (Warm hour, project-page sets); OG card refresh pending.
-- [ ] Placeholder email and domain decisions tracked before public deploy.
+- [x] Studio address `studio@eavewood.com` displayed cleanly on Home (invitation + footer, no visible placeholder caveat).
+- [ ] Domain registration / `studio@eavewood.com` forwarding confirmed or swapped to an owned inbox before public deploy (tracked internally only).
 - [ ] No reference material tracked in git or present in `public/`.

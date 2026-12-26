@@ -213,7 +213,7 @@ export const homeContent = {
     label: "Invitation",
     heading: { before: "Start a ", accent: "conversation", after: "." },
     body: "Tell us about the place you have in mind. We reply to every enquiry within three working days.",
-    mail: "studio@eavewood.com — placeholder until domain confirmation",
+    mail: "studio@eavewood.com",
   },
 } as const;
 

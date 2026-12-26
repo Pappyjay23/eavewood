@@ -56,9 +56,6 @@ export function SiteFooter() {
             >
               {siteFooter.email.label}
             </a>
-            <p className="mt-2 text-[11px] leading-[1.6] text-muted">
-              {siteFooter.email.note}
-            </p>
           </div>
         </div>
 

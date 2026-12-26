@@ -121,7 +121,7 @@ export function InvitationSection() {
                 <ActionPill href={primaryCta.href} variant="action">
                   {primaryCta.label}
                 </ActionPill>
-                <p className="mt-4 mb-0 max-w-75 font-sans text-[9px] leading-3.5 font-medium tracking-[0.08em] text-ui-80 uppercase lg:absolute lg:right-1 lg:bottom-1 lg:mt-0 lg:max-w-none lg:text-[10px] lg:tracking-widest">
+                <p className="mt-4 mb-0 max-w-75 font-sans text-[10px] leading-4 font-medium tracking-[0.04em] text-ui-80 lg:absolute lg:right-1 lg:bottom-1 lg:mt-0 lg:max-w-none lg:text-[11px] lg:tracking-[0.06em]">
                   {invitation.mail}
                 </p>
               </div>

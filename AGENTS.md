@@ -50,7 +50,7 @@ Short operating contract for AI collaborators. **Authoritative decisions:** `doc
 
 - **Name:** Eavewood (EEV-wood) — always one word; wordmark **EAVEWOOD**; "Studio" is a descriptor in titles, metadata and speech, not part of the name.
 - **Voice:** exacting modernist + warm humanist — *exact without coldness; generous without fluff.* No sales adjectives, no hype, no exclamation marks.
-- **Canon boundaries:** fictional studio presented in-universe (no concept/demo label); no fabricated endorsements tied to real institutions or real people; no analytics/cookies/PII; contact is an invitation + flagged placeholder email (no form backend).
+- **Canon boundaries:** fictional studio presented in-universe (no concept/demo label); no fabricated endorsements tied to real institutions or real people; no analytics/cookies/PII; contact is an invitation + in-universe studio address `studio@eavewood.com` shown without a placeholder caveat (no form backend; domain registration / inbox forwarding tracked internally in docs for pre-launch).
 
 ## Commands
 
