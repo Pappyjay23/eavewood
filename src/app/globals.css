@@ -1,25 +1,321 @@
 @import "tailwindcss";
 
-/*
- * Scaffold placeholder base styles only.
- * Stage 2 replaces these with the approved colour, type and motion tokens.
- */
-:root {
-  --placeholder-ink: #1c1a17;
-  --placeholder-paper: #f4efe6;
-  --placeholder-muted: #b9b1a5;
+/* Home hero shape variant: strictly taller than wide → 4:5 cutout / centred
+   copy; landscape and exact square keep 16:9 / row + featured card. */
+@custom-variant tall (@media (aspect-ratio < 1));
+
+/* ==========================================================================
+   Eavewood — tokens & base
+   Stage 2D rev 3 (locked) · Stage 2F Visual Contract (locked)
+   Scope: fonts, colours, base styles and animation tokens only.
+   Type sizes, spacing and blur live as Tailwind utilities inside components.
+   ========================================================================== */
+
+/* --- Tailwind theme: fixed colour helpers + animations -------------------- */
+@theme {
+  --color-header-wash: var(--color-black-72);
+  --color-glass-fill: var(--color-glass);
+  --color-control: var(--color-glass-control);
+  --color-control-border: var(--color-control-border);
+  --color-edge: var(--color-card-border);
+  --color-edge-hover: var(--color-card-border-hover);
+  --color-media-overlay: var(--color-media-overlay);
+  --color-daylight-wash: var(--color-daylight-86);
+
+  --animate-dot-heartbeat: dot-heartbeat 2.8s ease-in-out infinite;
+  --animate-card-trace: card-trace 5.2s linear infinite;
+
+  /* Layout: shared content rail (see src/lib/layout.ts) */
+  --container-rail: 1200px;
 }
 
-html {
-  background: var(--placeholder-ink);
-}
-
-body {
-  margin: 0;
-  background: var(--placeholder-ink);
-  color: var(--placeholder-paper);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+/* --- Tailwind theme: fonts + semantic colours (inlined so roles remap) ---- */
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  --font-serif-italic: var(--font-playfair-italic), Georgia, "Times New Roman", serif;
+
+  /* Roles — remapped per [data-register="night|daylight"] below */
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-strong: var(--text-strong);
+  --color-brand: var(--text-brand);
+  --color-accent: var(--text-accent);
+  --color-ui: var(--text-ui);
+  --color-ui-80: var(--text-ui-80);
+  --color-muted: var(--text-muted);
+  --color-accent-90: var(--text-accent-90);
+  --color-accent-solid: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-action: var(--action-bg);
+  --color-action-ink: var(--action-ink);
+  --color-action-hover: var(--action-hover-bg);
+  --color-action-hover-ink: var(--action-hover-ink);
+  --color-hairline: var(--hairline-role);
+  --color-glass: var(--glass-fill-role);
+  --color-glass-border: var(--glass-border-role);
+  --color-focus: var(--focus-ring);
+}
+
+/* --- Raw colour tokens (Stage 2D rev 3) ---------------------------------- */
+:root {
+  /* Night primitives — neutral near-black, cream, amber */
+  --color-black: #0b0b0b;
+  --color-black-2: #151515;
+  --color-white: #ffffff;
+  --color-cream: #ede1cc;
+  --color-amber: #fdb96a;
+  --color-amber-ink: #482a00;
+  --color-ui: #e9e9e5;
+  --color-muted: #c6c4be;
+
+  /* Daylight primitives — clean near-white, ink, bronze */
+  --color-daylight: #f6f6f3;
+  --color-daylight-raised: #ffffff;
+  --color-ink: #0d0d0d;
+  --color-body: #1c1c1a;
+  --color-muted-light: #55544f;
+  --color-bronze: #7a4d12;
+
+  /* Night alpha, glass, veils */
+  --color-black-72: rgba(11, 11, 11, 0.72);
+  --color-ui-80: rgba(233, 233, 229, 0.8);
+  --color-cream-90: rgba(237, 225, 204, 0.9);
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-card-border: rgba(255, 255, 255, 0.15);
+  --color-card-border-hover: rgba(255, 255, 255, 0.3);
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-glass-control: rgba(255, 255, 255, 0.2);
+  --color-control-border: rgba(255, 255, 255, 0.3);
+  --color-media-overlay: rgba(0, 0, 0, 0.2);
+
+  --veil-h: linear-gradient(
+    to right,
+    rgba(11, 11, 11, 0.46) 0%,
+    rgba(11, 11, 11, 0) 46%,
+    rgba(11, 11, 11, 0.34) 100%
+  );
+  --veil-v: linear-gradient(
+    to bottom,
+    rgba(11, 11, 11, 0.16) 0%,
+    rgba(11, 11, 11, 0) 40%,
+    rgba(11, 11, 11, 0.82) 100%
+  );
+  --fade-dark: linear-gradient(to bottom, rgba(11, 11, 11, 0) 0%, #0b0b0b 100%);
+  /* Mobile hero: copy sits below the house — fade only the water band beneath */
+  --scrim-black-mobile: linear-gradient(
+    to bottom,
+    rgba(11, 11, 11, 0) 0%,
+    rgba(11, 11, 11, 0) 54%,
+    rgba(11, 11, 11, 0.5) 65%,
+    rgba(11, 11, 11, 0.86) 78%,
+    #0b0b0b 100%
+  );
+  --warm-light: radial-gradient(
+    120% 90% at 68% 18%,
+    rgba(253, 185, 106, 0.14) 0%,
+    rgba(253, 185, 106, 0) 62%
+  );
+
+  /* Daylight alpha, veils */
+  --color-daylight-86: rgba(246, 246, 243, 0.86);
+  --color-bronze-92: rgba(122, 77, 18, 0.92);
+  --color-body-82: rgba(28, 28, 26, 0.82);
+  --color-hairline-daylight: rgba(13, 13, 13, 0.12);
+  --color-card-border-daylight: rgba(13, 13, 13, 0.1);
+  --fade-light: linear-gradient(
+    to bottom,
+    rgba(246, 246, 243, 0) 0%,
+    #f6f6f3 100%
+  );
+  --scrim-light-mobile: linear-gradient(
+    to bottom,
+    rgba(246, 246, 243, 0) 0%,
+    rgba(246, 246, 243, 0.8) 52%,
+    rgba(246, 246, 243, 0.97) 64%,
+    #f6f6f3 100%
+  );
+}
+
+/* --- Semantic role map per register (components consume roles, never hex) --- */
+:root,
+[data-register="night"] {
+  --surface: var(--color-black);
+  --surface-raised: var(--color-black-2);
+  --text-strong: var(--color-white);
+  --text-brand: var(--color-cream);
+  --text-accent: var(--color-cream);
+  --text-ui: var(--color-ui);
+  --text-ui-80: var(--color-ui-80);
+  --text-muted: var(--color-muted);
+  --text-accent-90: var(--color-cream-90);
+  --accent: var(--color-amber);
+  --accent-ink: var(--color-amber-ink);
+  --action-bg: var(--color-cream);
+  --action-ink: var(--color-black);
+  --action-hover-bg: var(--color-amber);
+  --action-hover-ink: var(--color-amber-ink);
+  --hairline-role: var(--color-hairline);
+  --glass-fill-role: var(--color-glass);
+  --glass-border-role: var(--color-card-border);
+  --veil-h-role: var(--veil-h);
+  --veil-v-role: var(--veil-v);
+  --fade-role: var(--fade-dark);
+  --warm-light-role: var(--warm-light);
+  --focus-ring: var(--color-amber);
+}
+
+[data-register="daylight"] {
+  --surface: var(--color-daylight);
+  --surface-raised: var(--color-daylight-raised);
+  --text-strong: var(--color-ink);
+  --text-brand: var(--color-ink);
+  --text-accent: var(--color-bronze);
+  --text-ui: var(--color-body);
+  --text-ui-80: var(--color-body-82);
+  --text-muted: var(--color-muted-light);
+  --text-accent-90: var(--color-bronze-92);
+  --accent: var(--color-bronze);
+  --accent-ink: var(--color-white);
+  --action-bg: var(--color-ink);
+  --action-ink: var(--color-white);
+  --action-hover-bg: var(--color-bronze);
+  --action-hover-ink: var(--color-white);
+  --hairline-role: var(--color-hairline-daylight);
+  --glass-fill-role: var(--color-daylight-raised);
+  --glass-border-role: var(--color-card-border-daylight);
+  --veil-h-role: none;
+  --veil-v-role: none;
+  --fade-role: var(--fade-light);
+  --warm-light-role: none;
+  --focus-ring: var(--color-bronze);
+}
+
+/* --- Base ---------------------------------------------------------------- */
+@layer base {
+  html {
+    background-color: var(--color-black);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface);
+    color: var(--text-ui);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* --- Pulse keyframes (hero at rest: featured-card border trace + amber dot) */
+@keyframes dot-heartbeat {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Featured-card border shimmer: a soft amber→transparent gradient glint
+   sweeps clockwise around the rounded perimeter (2.6 s), rests (2.6 s), then
+   repeats. Transform + opacity only (the gradient lives on a rotating pseudo-
+   element behind a 1px rounded mask) — no glow, blur or scale on the card. */
+@keyframes card-trace {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --- SSR arrival gate (raw parser-blocking <head> script sets data-arrival;
+       the hero motion controller releases it and applies the identical GSAP
+       initial states synchronously before the first timeline frame). Header
+       rules are scoped to routes that render a hero scene so hero-less routes
+       (404) paint the header immediately, before hydration clears the gate. -- */
+html[data-arrival="pending"] [data-hero-caption-line],
+html[data-arrival="pending"] [data-hero-line] {
+  transform: translate3d(0, 108%, 0);
+}
+
+html[data-arrival="pending"] [data-hero-wordmark] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(1.05);
+}
+
+html[data-arrival="pending"] [data-hero-scene] {
+  transform: scale(1.025);
+  transform-origin: 50% 42%;
+}
+
+html[data-arrival="pending"]:has([data-hero-scene]) [data-hero-header] {
+  opacity: 0;
+}
+
+html[data-arrival="pending"]:has([data-hero-scene]) [data-hdr="brand"] {
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+}
+
+html[data-arrival="pending"]:has([data-hero-scene]) [data-hdr="nav"] {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+html[data-arrival="pending"]:has([data-hero-scene]) [data-hdr="cta"] {
+  opacity: 0;
+  transform: translate3d(16px, 0, 0);
+}
+
+html[data-arrival="pending"] [data-hero-note] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+html[data-arrival="pending"] [data-hero-card] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.97);
+}
+
+html[data-arrival="pending"] [data-hero-pill] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+html[data-arrival="pending"] [data-hero-light="living"],
+html[data-arrival="pending"] [data-hero-light="kitchen"] {
+  opacity: 0.58;
+}
+
+html[data-arrival="pending"] [data-hero-light="reflection"] {
+  opacity: 0.7;
 }

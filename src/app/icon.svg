@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Scaffold placeholder icon only; replaced by the Stage 2E mark. -->
-  <rect width="64" height="64" rx="14" fill="#1c1a17"/>
-  <path fill="#f4efe6" d="M20 17h24v6H27v6h14v6H27v6h17v6H20z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Eavewood">
+  <title>Eavewood</title>
+  <rect width="64" height="64" rx="14" fill="#0b0b0b"/>
+  <g transform="translate(8.6 8.1) scale(0.78)" fill="#ede1cc">
+    <path d="M12 8h44v9H21v10.5h18V36.5H21V47h24v9H12z"/>
+  </g>
 </svg>

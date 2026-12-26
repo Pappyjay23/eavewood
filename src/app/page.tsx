@@ -1,26 +1,42 @@
-import { siteConfig } from "@/lib/site";
+import { InvitationSection } from "@/components/home/invitation-section";
+import { MethodSection } from "@/components/home/method-section";
+import { OpeningSequence } from "@/components/home/opening-sequence";
+import { PrologueSection } from "@/components/home/prologue-section";
+import { StudioSection } from "@/components/home/studio-section";
+import { WarmHourSection } from "@/components/home/warm-hour-section";
+import { WorkPreview } from "@/components/home/work-preview";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 
+/**
+ * Home — “From night, into light, and back again.”
+ * P0 After hours → 01 Belief → 02 Selected work (rising Daylight sheet)
+ * → 03 Method → 04 The warm hour → 05 Studio → 06 Invitation → Night footer.
+ * Choreography: docs/MOTION.md.
+ */
 export default function Home() {
   return (
-    <main className="flex min-h-dvh flex-col justify-between px-6 py-8 sm:px-10 sm:py-10">
-      <header>
-        <p className="text-lg font-medium tracking-[0.32em]">
-          {siteConfig.wordmark}
-        </p>
-      </header>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-action focus:px-5 focus:py-2 focus:font-sans focus:text-[12px] focus:leading-4 focus:font-medium focus:tracking-[0.14em] focus:text-action-ink focus:uppercase"
+      >
+        Skip to content
+      </a>
 
-      <section className="max-w-2xl py-24">
-        <h1 className="text-4xl font-medium tracking-tight text-balance sm:text-6xl">
-          {siteConfig.name} {siteConfig.descriptor}
-        </h1>
-        <p className="mt-6 max-w-xl text-base/7 text-[var(--placeholder-muted)] sm:text-lg/8">
-          {siteConfig.description}
-        </p>
-      </section>
+      <SiteHeader />
 
-      <footer className="text-xs tracking-[0.18em] text-[var(--placeholder-muted)] uppercase">
-        {siteConfig.name} {siteConfig.descriptor} — Website in development
-      </footer>
-    </main>
+      <main id="main">
+        <PrologueSection />
+        <OpeningSequence />
+        <MethodSection />
+        <WarmHourSection />
+        <StudioSection />
+        <InvitationSection />
+      </main>
+
+      <SiteFooter />
+      <WorkPreview />
+    </>
   );
 }
