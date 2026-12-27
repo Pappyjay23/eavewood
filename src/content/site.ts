@@ -21,6 +21,13 @@ export const primaryCta = {
   href: "/contact",
 } as const;
 
+/**
+ * Routes that exist today. Queued nav destinations (Studio, Contact) opt out
+ * of prefetching until they ship so links never request a 404 in the
+ * background.
+ */
+export const liveRoutes: ReadonlySet<string> = new Set(["/", "/work"]);
+
 export const siteFooter = {
   tagline: "Buildings held in light, water and time.",
   descriptor: "International architecture studio",

@@ -15,9 +15,10 @@ type ProjectVisualProps = {
   project: WorkProject;
   /**
    * card = full-bleed Selected Work plate; preview = dialog media / morph
-   * shell; plate = uncropped 4:5 Work register / project page plate.
+   * shell; plate = uncropped 4:5 Work register / project cover plate; cover =
+   * eager full-height project overture plate.
    */
-  variant?: "card" | "preview" | "plate";
+  variant?: "card" | "preview" | "plate" | "cover";
   /** True where a surrounding control or shell already names the image. */
   decorative?: boolean;
 };
@@ -77,6 +78,7 @@ export function ProjectVisual({
   const visual = VISUALS[project.visual];
   const preview = variant === "preview";
   const plate = variant === "plate";
+  const cover = variant === "cover";
   const a11y = decorative
     ? ({ "aria-hidden": true } as const)
     : ({ role: "img", "aria-label": project.alt } as const);
@@ -87,20 +89,24 @@ export function ProjectVisual({
         src={visual.src}
         alt=""
         fill
-        loading={preview ? "eager" : "lazy"}
+        loading={preview || cover ? "eager" : "lazy"}
         sizes={
           preview
             ? "(max-width: 1023px) 100vw, 700px"
-            : plate
-              ? "(max-width: 1023px) 360px, 460px"
-              : "(max-width: 1023px) 82vw, 520px"
+            : cover
+              ? "(max-width: 1023px) 100vw, 60vw"
+              : plate
+                ? "(max-width: 1023px) 360px, 460px"
+                : "(max-width: 1023px) 82vw, 520px"
         }
         className={`object-cover ${
-          plate
-            ? "object-center"
-            : preview
-              ? visual.previewPos
-              : visual.cardPos
+          cover
+            ? "object-[50%_45%]"
+            : plate
+              ? "object-center"
+              : preview
+                ? visual.previewPos
+                : visual.cardPos
         }`}
       />
     </div>

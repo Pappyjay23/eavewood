@@ -38,7 +38,7 @@ export default function WorkPage() {
           <div
             className={`${RAIL} pt-24 pb-20 md:pt-26 md:pb-24 lg:pt-28 lg:pb-28 xl:pb-32`}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-hairline pb-5">
+            <div className="flex animate-cover-rise items-center justify-between gap-4 border-b border-hairline pb-5 motion-reduce:animate-none">
               <p className="font-sans text-[10px] leading-3.5 font-medium tracking-[0.18em] text-accent-solid uppercase">
                 {workIndex.label}
               </p>
@@ -49,7 +49,8 @@ export default function WorkPage() {
 
             <h1
               id="work-heading"
-              className="mt-8 mb-0 max-w-260 font-sans text-[clamp(42px,6.4vw,86px)] leading-[0.98] font-normal tracking-[-0.04em] text-strong lg:mt-12"
+              className="mt-8 mb-0 max-w-260 animate-cover-rise font-sans text-[clamp(42px,6.4vw,86px)] leading-[0.98] font-normal tracking-[-0.04em] text-strong motion-reduce:animate-none lg:mt-12"
+              style={{ animationDelay: "80ms" }}
             >
               {workIndex.heading.before}
               <em className="font-serif-italic font-normal text-accent-solid italic">
@@ -58,7 +59,10 @@ export default function WorkPage() {
               {workIndex.heading.after}
             </h1>
 
-            <p className="mt-7 mb-0 max-w-140 text-[15px] leading-[1.62] text-ui-80 lg:mt-8 lg:text-[17px] lg:leading-[1.6]">
+            <p
+              className="mt-7 mb-0 max-w-140 animate-cover-rise text-[15px] leading-[1.62] text-ui-80 motion-reduce:animate-none lg:mt-8 lg:text-[17px] lg:leading-[1.6]"
+              style={{ animationDelay: "160ms" }}
+            >
               {workIndex.lead}
             </p>
 

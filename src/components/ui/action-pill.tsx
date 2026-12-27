@@ -8,6 +8,7 @@ type ActionPillProps = {
   /** header = compact 8px/16px bar CTA; action = primary 12px/32px pill with arrow */
   variant?: "header" | "action";
   withArrow?: boolean;
+  prefetch?: boolean;
   className?: string;
 };
 
@@ -21,6 +22,7 @@ export function ActionPill({
   children,
   variant = "action",
   withArrow = true,
+  prefetch = true,
   className,
 }: ActionPillProps) {
   const sizing =
@@ -31,6 +33,7 @@ export function ActionPill({
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className={`group inline-flex items-center justify-center gap-2 rounded-full bg-action font-sans font-medium uppercase whitespace-nowrap text-action-ink no-underline hover:bg-action-hover hover:text-action-hover-ink focus-visible:bg-action-hover focus-visible:text-action-hover-ink ${
         variant === "action" ? "text-[12px] leading-4 tracking-[0.14em]" : ""
       } ${sizing} ${className ?? ""}`}

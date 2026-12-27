@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { RouteScrollManager } from "@/components/layout/route-scroll-manager";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -79,7 +80,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: ENTRANCE_GATE }} />
       </head>
-      <body className="overflow-x-clip font-sans">{children}</body>
+      <body className="overflow-x-clip font-sans">
+        <RouteScrollManager />
+        {children}
+      </body>
     </html>
   );
 }

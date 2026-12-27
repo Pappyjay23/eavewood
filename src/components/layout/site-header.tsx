@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionPill } from "@/components/ui/action-pill";
 import { Masthead } from "@/components/ui/masthead";
-import { primaryCta, primaryNav } from "@/content/site";
+import { liveRoutes, primaryCta, primaryNav } from "@/content/site";
 import { RAIL } from "@/lib/layout";
 import { SKIN_EVENT } from "@/lib/motion";
 import { MobileMenu } from "./mobile-menu";
@@ -106,6 +106,7 @@ export function SiteHeader() {
         id="site-header"
         data-register={menuOpen ? "night" : skin}
         data-hero-header
+        style={{ viewTransitionName: "site-header" }}
         className={`fixed inset-x-0 top-0 z-40 h-14 border-b border-hairline backdrop-blur-md lg:h-16 ${
           daylight ? "bg-daylight-wash" : "bg-(--color-black-72)"
         }`}
@@ -130,6 +131,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={liveRoutes.has(item.href)}
                 data-hdr="nav"
                 className="font-sans text-[12px] leading-4 font-medium tracking-[0.14em] uppercase text-ui hover:text-accent-solid focus-visible:text-accent-solid"
               >
@@ -140,7 +142,12 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-3">
             <span data-hdr="cta" className="hidden lg:inline-flex">
-              <ActionPill href={primaryCta.href} variant="header" withArrow={false}>
+              <ActionPill
+                href={primaryCta.href}
+                variant="header"
+                withArrow={false}
+                prefetch={liveRoutes.has(primaryCta.href)}
+              >
                 {primaryCta.label}
               </ActionPill>
             </span>

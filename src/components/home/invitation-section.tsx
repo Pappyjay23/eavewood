@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import heroNight from "@/assets/hero-night-image.jpg";
 import { ActionPill } from "@/components/ui/action-pill";
 import { homeContent } from "@/content/home";
-import { primaryCta } from "@/content/site";
+import { liveRoutes, primaryCta } from "@/content/site";
 import { EASE_OUT, SCRUB, gsap } from "@/lib/motion";
 import { RAIL } from "@/lib/layout";
 
@@ -118,7 +118,11 @@ export function InvitationSection() {
                 {invitation.body}
               </p>
               <div data-inv className="mt-4 lg:mt-5.5">
-                <ActionPill href={primaryCta.href} variant="action">
+                <ActionPill
+                  href={primaryCta.href}
+                  variant="action"
+                  prefetch={liveRoutes.has(primaryCta.href)}
+                >
                   {primaryCta.label}
                 </ActionPill>
                 <p className="mt-4 mb-0 max-w-75 font-sans text-[10px] leading-4 font-medium tracking-[0.04em] text-ui-80 lg:absolute lg:right-1 lg:bottom-1 lg:mt-0 lg:max-w-none lg:text-[11px] lg:tracking-[0.06em]">

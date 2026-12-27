@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ProjectVisual } from "@/components/home/project-visuals";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { PlateTransition } from "@/components/work/plate-transition";
+import { liveProjectSlugs } from "@/content/project-status";
 import { workProjects } from "@/content/work";
 import { gsap, ScrollTrigger } from "@/lib/motion";
 
@@ -29,7 +31,10 @@ export function WorkIndex() {
   // Scroll-synced active row — desktop only, where the sticky preview lives.
   // One ScrollTrigger over the register computes which row last crossed the
   // 60% reading line, so jumps, reverse scroll and restored positions all sync
-  // without pinning or scrubbing.
+  // without pinning or scrubbing. On tall viewports (where the reading line
+  // already sits past the second row at scroll 0) it falls back to evenly
+  // distributed scroll-progress thresholds so 01 stays active at the top and
+  // 07 at the bottom.
   useEffect(() => {
     const mm = gsap.matchMedia();
 
@@ -40,17 +45,46 @@ export function WorkIndex() {
       const rows = Array.from(
         root.querySelectorAll<HTMLElement>("[data-work-row]"),
       );
+      if (!rows.length) return;
 
       const sync = () => {
+        const scrollY = window.scrollY;
         const line = window.innerHeight * 0.6;
-        let next = 0;
+        const maxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight,
+        );
+        const lastRow = rows.length - 1;
 
-        for (const row of rows) {
-          if (row.getBoundingClientRect().top > line) break;
+        // Scroll position at which each row's top crosses the 60% reading
+        // line (absolute document threshold).
+        const activation = rows.map(
+          (row) => row.getBoundingClientRect().top + scrollY - line,
+        );
+        const compressed =
+          maxScroll <= 0 ||
+          (rows.length > 1 && activation[1] <= 0) ||
+          activation[lastRow] > maxScroll;
+
+        let next = 0;
+        if (compressed) {
+          const progress =
+            maxScroll > 0
+              ? Math.min(1, Math.max(0, scrollY / maxScroll))
+              : 0;
+          const rowIndex = Math.round(progress * lastRow);
           const index = workProjects.findIndex(
-            (project) => project.slug === row.dataset.workRow,
+            (project) => project.slug === rows[rowIndex]?.dataset.workRow,
           );
           if (index >= 0) next = index;
+        } else {
+          for (let i = 0; i < rows.length; i++) {
+            if (activation[i] > scrollY) break;
+            const index = workProjects.findIndex(
+              (project) => project.slug === rows[i].dataset.workRow,
+            );
+            if (index >= 0) next = index;
+          }
         }
 
         setScrollIndex((prev) => (prev === next ? prev : next));
@@ -108,7 +142,7 @@ export function WorkIndex() {
               <Link
                 key={project.slug}
                 href={project.href}
-                prefetch={false}
+                prefetch={liveProjectSlugs.has(project.slug)}
                 data-work-row={project.slug}
                 data-active={active ? "" : undefined}
                 onPointerMove={(event) => {
@@ -116,7 +150,8 @@ export function WorkIndex() {
                   setHoverIndex((prev) => (prev === index ? prev : index));
                 }}
                 onFocus={() => setFocusIndex(index)}
-                className="group relative block border-t border-hairline py-6 lg:py-7"
+                style={{ animationDelay: `${240 + index * 50}ms` }}
+                className="group relative block animate-cover-rise border-t border-hairline py-6 motion-reduce:animate-none lg:py-7"
               >
                 {/* Touch / mobile inline plate — uncropped 4:5 */}
                 <div className="mb-5 max-w-105 lg:hidden">
@@ -176,20 +211,29 @@ export function WorkIndex() {
 
       {/* Desktop sticky preview plate */}
       <aside className="hidden lg:col-span-5 lg:block" aria-hidden="true">
-        <div className="lg:sticky lg:top-28">
-          <div className="relative aspect-4/5 overflow-hidden rounded-xs border border-hairline bg-surface-raised">
+        <div
+          className="animate-cover-rise motion-reduce:animate-none lg:sticky lg:top-28"
+          style={{ animationDelay: "260ms" }}
+        >
+          <div className="relative aspect-4/5">
             {workProjects.map((project, index) => (
-              <div
+              <PlateTransition
                 key={project.slug}
-                data-work-preview={project.slug}
-                className={`absolute inset-0 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none ${
-                  index === activeIndex
-                    ? "z-1 translate-y-0 opacity-100"
-                    : "pointer-events-none z-0 translate-y-3 opacity-0"
-                }`}
+                name={`work-plate-${project.slug}`}
+                share={index === activeIndex ? "morph" : "none"}
               >
-                <ProjectVisual project={project} variant="plate" decorative />
-              </div>
+                <div
+                  data-work-preview={project.slug}
+                  style={{ animationDelay: "300ms" }}
+                  className={`absolute inset-0 animate-cover-plate overflow-hidden rounded-xs border border-hairline bg-surface-raised transition-[opacity,translate] duration-300 ease-out motion-reduce:animate-none motion-reduce:transition-none ${
+                    index === activeIndex
+                      ? "z-1 translate-y-0 opacity-100"
+                      : "pointer-events-none z-0 translate-y-3 opacity-0"
+                  }`}
+                >
+                  <ProjectVisual project={project} variant="plate" decorative />
+                </div>
+              </PlateTransition>
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between gap-4 font-sans text-[10px] leading-3.5 font-medium tracking-[0.16em] text-muted uppercase">

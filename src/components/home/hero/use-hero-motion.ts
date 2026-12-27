@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { SCRUB, ScrollTrigger, gsap } from "@/lib/motion";
 import {
@@ -60,6 +60,51 @@ export function useHeroMotion(heroRef: RefObject<HTMLElement | null>) {
   /** Survive the StrictMode setup → cleanup → setup cycle. */
   const entranceRef = useRef(false);
   const completedRef = useRef(false);
+
+  /**
+   * Client-side navigations mount the hero after the raw <head> gate has
+   * already run on the initial document, so mirror that gate synchronously
+   * before the new route paints. Hard loads already carry the head script's
+   * pending gate (or its failsafe timer) and are left untouched. Reduced
+   * motion never gates.
+   */
+  useLayoutEffect(() => {
+    if (!heroRef.current) return;
+    const root = document.documentElement;
+    const ew = window as EwWindow;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      root.getAttribute("data-arrival") === "pending" ||
+      ew.__ewGateTimer !== undefined
+    ) {
+      return;
+    }
+
+    const force = new URLSearchParams(location.search).get("intro") === "1";
+    let entered = false;
+    try {
+      entered = sessionStorage.getItem("ew-entered") === "1";
+    } catch {
+      // Storage unavailable — treat as a first visit.
+    }
+    const entrance = force || !entered;
+    root.setAttribute("data-arrival", "pending");
+    if (entrance) {
+      root.setAttribute("data-entrance", "pending");
+      try {
+        sessionStorage.setItem("ew-entered", "1");
+      } catch {
+        // Storage unavailable — the entrance still plays for this mount.
+      }
+    }
+    ew.__ewGateTimer = window.setTimeout(
+      () => {
+        root.removeAttribute("data-arrival");
+        root.removeAttribute("data-entrance");
+      },
+      force ? 120000 : 12000,
+    );
+  }, [heroRef]);
 
   useEffect(() => {
     const hero = heroRef.current;

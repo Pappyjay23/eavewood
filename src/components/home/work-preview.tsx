@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { homeContent } from "@/content/home";
+import { liveProjectSlugs } from "@/content/project-status";
 import { gsap } from "@/lib/motion";
 import {
   WORK_PREVIEW_EVENT,
@@ -116,6 +118,7 @@ function PreviewDialog({
     height: number;
   } | null>(null);
   const closingRef = useRef(false);
+  const navigatingRef = useRef(false);
   const firstIndexRef = useRef(true);
   const previousIndexRef = useRef(startIndex);
   const directionRef = useRef<1 | -1>(1);
@@ -286,9 +289,11 @@ function PreviewDialog({
       body.style.overflow = previousBodyOverflow;
       body.style.paddingRight = previousBodyPaddingRight;
 
-      const fallbackFocus = trigger?.isConnected ? trigger : previousFocus;
-      if (fallbackFocus?.isConnected) {
-        fallbackFocus.focus({ preventScroll: true });
+      if (!navigatingRef.current) {
+        const fallbackFocus = trigger?.isConnected ? trigger : previousFocus;
+        if (fallbackFocus?.isConnected) {
+          fallbackFocus.focus({ preventScroll: true });
+        }
       }
     };
   }, [onClosed, sourceRect, trigger]);
@@ -593,6 +598,24 @@ function PreviewDialog({
                 ))}
               </dl>
             </div>
+
+            {liveProjectSlugs.has(project.slug) ? (
+              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-hairline px-5 py-4 lg:px-7 lg:py-5">
+                <Link
+                  href={project.href}
+                  prefetch
+                  data-preview-project-link={project.slug}
+                  aria-label={`View ${project.title[0]} ${project.title[1]} project`}
+                  onClick={() => {
+                    navigatingRef.current = true;
+                  }}
+                  className="group inline-flex items-center gap-2 font-sans text-[10px] leading-3.5 font-medium tracking-[0.16em] text-strong uppercase transition-colors duration-200 ease-out hover:text-accent-solid focus-visible:text-accent-solid motion-reduce:transition-none"
+                >
+                  View project
+                  <ArrowRightIcon className="block h-3.5 w-3.5 text-accent-solid transition-transform duration-200 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none" />
+                </Link>
+              </div>
+            ) : null}
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Masthead } from "@/components/ui/masthead";
-import { primaryNav, siteFooter } from "@/content/site";
+import { liveRoutes, primaryNav, siteFooter } from "@/content/site";
 import { RAIL } from "@/lib/layout";
 
 /**
@@ -37,6 +37,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    prefetch={liveRoutes.has(item.href)}
                     className="font-sans text-[12px] leading-4 font-medium tracking-[0.14em] uppercase text-ui hover:text-accent-solid focus-visible:text-accent-solid"
                   >
                     {item.label}

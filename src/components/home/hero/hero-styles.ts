@@ -17,7 +17,7 @@ export const HERO_GEOMETRY = [
      anchor (~30.8% viewport height) so the wordmark stays in place. */
   "[--img-w:min(100cqw,200cqh)]",
   "[--frame-h:calc(var(--img-w)*9/16)]",
-  "[--frame-top:max(calc(30.8cqh-var(--img-w)*0.125),66px)]",
+  "[--frame-top:max(calc(30.8cqh-var(--img-w)*0.125),56px)]",
   "[--roof-y:calc(var(--frame-top)+var(--frame-h)*0.2222)]",
   "[--wm-cap:calc((50cqw-clamp(16px,4.5cqw,40px)-7.2*clamp(12px,1.05cqw,14px)-16px)/2.01)]",
   "[--wm-size:min(calc(var(--img-w)*0.21),var(--wm-cap),calc((var(--roof-y)-88px)/0.661))]",

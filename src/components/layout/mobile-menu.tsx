@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ActionPill } from "@/components/ui/action-pill";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { primaryCta, primaryNav, siteFooter } from "@/content/site";
+import { liveRoutes, primaryCta, primaryNav, siteFooter } from "@/content/site";
 import { RAIL } from "@/lib/layout";
 import { EASE_OUT, gsap } from "@/lib/motion";
 
@@ -193,6 +193,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               <li key={item.href} className="border-b border-hairline">
                 <Link
                   href={item.href}
+                  prefetch={liveRoutes.has(item.href)}
                   onClick={onClose}
                   data-menu-item
                   aria-current={pathname === item.href ? "page" : undefined}
@@ -217,7 +218,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           data-menu-foot
           className="mt-10 flex flex-col items-start gap-7 md:mt-14 md:max-w-105"
         >
-          <ActionPill href={primaryCta.href} variant="action">
+          <ActionPill
+            href={primaryCta.href}
+            variant="action"
+            prefetch={liveRoutes.has(primaryCta.href)}
+          >
             {primaryCta.label}
           </ActionPill>
           <div>
