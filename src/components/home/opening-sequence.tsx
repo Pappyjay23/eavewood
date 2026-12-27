@@ -72,14 +72,13 @@ const DIM_HEADING = 0.5;
 const DIM_LEAD = 0.68;
 
 /**
- * Pinned stage timeline (duration 2.35 units; pin end +=235% → 1 unit = 1svh
- * of scroll): belief read 0.00–0.90, fully-lit hold 0.90–1.00, white
- * Selected Work sheet rises over the Night layer 1.00–2.00 carrying the four
- * full-bleed image plates; their labels cascade in 1.56–2.00 and settle with
- * the landing, then the index holds 2.00–2.35 before release. Scrub 0.6
- * bridges the chapter 0.8 and the tight 0.4 reading edge.
+ * Pinned stage timeline (duration 2.35 units; pin length = 2.35 × stage height
+ * so 1 unit = 1 stage height of scroll): belief read 0.00–0.90, fully-lit hold
+ * 0.90–1.00, white Selected Work sheet rises over the Night layer 1.00–2.00
+ * carrying the four full-bleed image plates; their labels cascade in 1.56–2.00
+ * and settle with the landing, then the index holds 2.00–2.35 before release.
+ * Scrub 0.6 bridges the chapter 0.8 and the tight 0.4 reading edge.
  */
-const PIN_END = "+=235%";
 const STAGE_SCRUB = 0.6;
 const TOTAL_UNITS = 2.35;
 
@@ -114,16 +113,31 @@ const INFLOW_SCRUB = 0.4;
 /**
  * Mutually exclusive motion branches. Reduced motion matches none, leaving
  * the server-rendered stacked sections at full ink with no pin.
+ *
+ * Portrait mobile/tablet is one branch whose callback picks pinned vs compact
+ * from a stable height: mobile browser chrome collapses/expands while
+ * scrolling, changing `innerHeight` and CSS `height` media queries, so touch
+ * devices read the physical screen height instead — the branch never flips
+ * mid-scroll.
  */
 const PIN_DESKTOP =
   "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
-const PIN_PORTRAIT =
-  "(max-width: 1023px) and (aspect-ratio < 1) and (min-height: 760px) and (prefers-reduced-motion: no-preference)";
+const PORTRAIT_MOTION =
+  "(max-width: 1023px) and (aspect-ratio < 1) and (prefers-reduced-motion: no-preference)";
 const IN_FLOW_MOTION = [
   "(prefers-reduced-motion: no-preference) and (max-width: 1023px) and (min-aspect-ratio: 1/1)",
-  "(prefers-reduced-motion: no-preference) and (max-width: 1023px) and (max-height: 759.98px)",
   "(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (max-height: 719.98px)",
 ].join(", ");
+
+const PORTRAIT_PIN_MIN_HEIGHT = 760;
+
+function portraitPinEligible() {
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const stableHeight = coarse
+    ? window.screen.height || window.innerHeight
+    : window.innerHeight;
+  return stableHeight >= PORTRAIT_PIN_MIN_HEIGHT;
+}
 
 function ReaderWords({
   words,
@@ -194,11 +208,19 @@ export function OpeningSequence() {
     let pinTimeline: gsap.core.Timeline | null = null;
 
     const setupPin = () => {
-      // Collapse the stacked fallback into one held stage; mm.revert() restores it.
-      gsap.set(stage, { height: "100svh", overflow: "hidden" });
+      // Collapse the stacked fallback into one held stage; mm.revert() restores
+      // the GSAP-owned properties and the cleanup below restores the stage
+      // height. The stage uses the large viewport height so the pinned sheet
+      // fills the visible screen when mobile browser chrome is collapsed.
+      const previousHeight = stage.style.height;
+      const previousOverflow = stage.style.overflow;
+      const largeViewport = CSS.supports("height", "100lvh");
+      stage.style.height = largeViewport ? "100lvh" : "100vh";
+      stage.style.overflow = "hidden";
       gsap.set(sheet, {
         position: "absolute",
         inset: 0,
+        height: "auto",
         zIndex: 10,
         yPercent: 100,
       });
@@ -231,7 +253,9 @@ export function OpeningSequence() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: PIN_END,
+          // Pin length from the actual stage height (1 unit = 1 stage height)
+          // so the timeline matches 100lvh on mobile regardless of browser chrome.
+          end: () => `+=${Math.round(stage.clientHeight * TOTAL_UNITS)}`,
           pin: true,
           anticipatePin: 1,
           scrub: STAGE_SCRUB,
@@ -245,7 +269,7 @@ export function OpeningSequence() {
         },
       });
 
-      // Dummy tween holds the final dwell (2.00 → 2.35) so the pin maps 1 unit = 1svh.
+      // Dummy tween holds the final dwell (2.00 → 2.35) so the pin maps 1 unit = 1 stage height.
       const dwell = { value: 0 };
 
       timeline
@@ -285,6 +309,8 @@ export function OpeningSequence() {
       return () => {
         if (pinTimeline === timeline) pinTimeline = null;
         releaseSkin();
+        stage.style.height = previousHeight;
+        stage.style.overflow = previousOverflow;
       };
     };
 
@@ -329,7 +355,9 @@ export function OpeningSequence() {
     };
 
     mm.add(PIN_DESKTOP, setupPin);
-    mm.add(PIN_PORTRAIT, setupPin);
+    mm.add(PORTRAIT_MOTION, () =>
+      portraitPinEligible() ? setupPin() : setupInFlow(),
+    );
     mm.add(IN_FLOW_MOTION, setupInFlow);
 
     // Hero CTA “View selected work”: jump to the sheet landing (pin end when
@@ -369,7 +397,7 @@ export function OpeningSequence() {
         ref={nightRef}
         data-register="night"
         aria-labelledby="belief-heading"
-        className="relative flex min-h-svh flex-col bg-surface text-ui"
+        className="relative flex h-full min-h-svh flex-col bg-surface text-ui"
       >
         <div
           className={`${RAIL} flex flex-1 flex-col justify-center pt-24 pb-16 md:pb-20 xl:pb-24`}
@@ -404,7 +432,7 @@ export function OpeningSequence() {
         data-register="daylight"
         data-skin="daylight"
         aria-labelledby={SELECTED_WORK_HEADING_ID}
-        className="relative overflow-hidden rounded-t-[22px] bg-surface text-ui lg:rounded-t-[28px]"
+        className="relative h-svh overflow-hidden rounded-t-[22px] bg-surface text-ui lg:rounded-t-[28px]"
       >
         <SelectedWorkIndex />
       </section>

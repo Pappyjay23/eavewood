@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { homeContent, type WorkProject } from "@/content/home";
 import { emitWorkPreview } from "@/lib/work-preview";
@@ -37,12 +38,56 @@ const SCRIM = {
  * plate opens the shared preview dialog (work-preview.tsx).
  */
 export function SelectedWorkIndex() {
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+
+    /**
+     * Trackpad / wheel scrolling over the full-viewport horizontal strip often
+     * carries a small horizontal delta. Browsers latch that gesture to the
+     * strip and swallow the vertical delta, so the page hangs midway through
+     * the sheet rise (reproduced in Chrome DevTools mobile emulation and with
+     * a trackpad; see Chromium issue 326091169). Route vertical-dominant
+     * gestures to the page ourselves and leave horizontal gestures to the
+     * native strip scroll + snap.
+     */
+    const onWheel = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey) return;
+      // Only the mobile/tablet strip scrolls sideways; the lg grid is not a
+      // horizontal scroller and must keep native wheel behaviour.
+      if (strip.scrollWidth <= strip.clientWidth + 1) return;
+
+      const unit =
+        event.deltaMode === 1
+          ? 40
+          : event.deltaMode === 2
+            ? window.innerHeight
+            : 1;
+      const dx = event.deltaX * unit;
+      const dy = event.deltaY * unit;
+      if (dx === 0 && dy === 0) return;
+
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        event.preventDefault();
+        window.scrollBy(0, dy);
+      }
+    };
+
+    strip.addEventListener("wheel", onWheel, { passive: false });
+    return () => strip.removeEventListener("wheel", onWheel);
+  }, []);
+
   return (
-    <div className="h-svh w-full">
+    <div className="h-full w-full">
       <h2 id={SELECTED_WORK_HEADING_ID} className="sr-only">
         {work.label} — four projects
       </h2>
-      <div className="flex h-full w-full snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain scrollbar-none [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:grid-rows-1 lg:overflow-visible">
+      <div
+        ref={stripRef}
+        className="flex h-full w-full snap-x snap-mandatory gap-0 overflow-x-auto overscroll-x-contain scrollbar-none [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-4 lg:grid-rows-1 lg:overflow-visible"
+      >
         {work.projects.map((project) => (
           <SelectedWorkCard key={project.slug} project={project} />
         ))}

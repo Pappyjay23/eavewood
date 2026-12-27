@@ -61,8 +61,8 @@ export const workProjects = [
     meta: "Hospitality — Garden",
     year: "2024",
     tone: "light",
-    visual: "interior",
-    alt: "Ashgrove Retreat interior — a double-height living hall in board-formed concrete and oak, crossed by a shaft of skylight above a curved bouclé sofa and travertine table.",
+    visual: "gardenHall",
+    alt: "Ashgrove Retreat exterior — a tall board-formed concrete garden hall with a curved end wall and a continuous clerestory slot, opening through a deep oak-slatted veranda onto a travertine terrace, gravel court and olive garden in warm late-afternoon light.",
     href: "/work/ashgrove-retreat",
     note: "A garden retreat of board-formed concrete and oak — one skylit living hall holding the day’s light.",
     facts: [

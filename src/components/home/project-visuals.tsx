@@ -43,7 +43,7 @@ const VISUALS: Record<
     cardPos: "object-[38%_50%]",
     previewPos: "object-[50%_30%]",
   },
-  interior: {
+  gardenHall: {
     src: ashgroveRetreat,
     cardPos: "object-[50%_50%]",
     previewPos: "object-[50%_50%]",
