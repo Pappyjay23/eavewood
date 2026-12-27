@@ -750,4 +750,261 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
       ],
     },
   },
+  "highwater-tower": {
+    slug: "highwater-tower",
+    tier: "flagship",
+    cover: {
+      kicker: "Commercial & hospitality",
+      thesis:
+        "A 320-metre harbour tower in development: fluted ivory-and-bronze wings flare around a luminous sky garden and gather into a lantern crown above the water.",
+    },
+    sketches: {
+      heading: { before: "Before the tower, ", accent: "a line", after: "." },
+      intro:
+        "Two early studies for Highwater Tower. The two fluted wings, the elliptical sky garden and the open lantern crown were already in place on the first sheets.",
+      items: [
+        {
+          index: "01",
+          title: "Two wings and a lantern",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "highwater-sketch-01",
+          alt: "Graphite and charcoal perspective study of Highwater Tower from across the reflecting pool — the tall slender tower rises dead centre, two tapered fluted wings with fine vertical fins pinch around an elliptical sky garden with a round oculus and planted terraces, flaring again into the open diagrid lantern crown above twin base canopies and a lit arrival hall, with a low harbour skyline and pool reflections in the foreground.",
+        },
+        {
+          index: "02",
+          title: "The garden in the tower",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "highwater-sketch-02",
+          alt: "Loose graphite and charcoal three-quarter study of Highwater Tower from an elevated viewpoint — the fluted wings pinch inward around the tall elliptical sky garden, where layered planted terraces, trees and a round oculus open to the sky, before flaring into the open diagrid lantern crown; twin base canopies flank the arrival hall and the corner of the reflecting pool sits in the foreground, with searching construction lines across the sheet.",
+        },
+      ],
+    },
+    note: {
+      heading: {
+        before: "A tower that keeps a room for the ",
+        accent: "sky",
+        after: ".",
+      },
+      paragraphs: [
+        "Highwater Tower began with a plain brief: a working building at the harbour’s edge, with offices, a hotel and a public room open to the weather. The site is a broad quay where ferries land and the evening light comes straight off the water.",
+        "Our response lifts two fluted ivory-and-bronze wings from a shared plinth and pinches them around an elliptical sky garden forty floors up, before letting them flare again into an open lantern crown. The void is not lost floor area: it is a garden and winter room held in the tower’s heart, open to the sky and the harbour.",
+      ],
+    },
+    reading: {
+      heading: { before: "How the tower ", accent: "holds the sky", after: "." },
+      intro:
+        "Four elements carry the idea — the fluted wings, the sky-garden void, the lantern crown and the harbour plinth beneath them.",
+      imageKey: "highwater-reading",
+      imageAlt:
+        "Highwater Tower at nightfall from the harbour quay, seen in three-quarter view — two fluted ivory concrete wings with bronze fins flare around a glowing elliptical sky garden of planted terraces and a round oculus, rising to an open diagrid lantern crown above twin base canopies, a lit arrival hall and a reflecting pool.",
+      caption:
+        "Highwater Tower — the harbour quay in three-quarter view at nightfall, looking up to the sky garden and lantern crown.",
+      annotations: [
+        {
+          id: "crown",
+          number: "01",
+          label: "Lantern crown",
+          title: "Lantern crown",
+          body: "Above the garden the wings flare again into an open lattice crown, gathering the top floors and lighting the harbour after dusk.",
+          x: 48,
+          y: 11,
+          side: "left",
+        },
+        {
+          id: "garden",
+          number: "02",
+          label: "Sky garden",
+          title: "The sky garden",
+          body: "Forty floors up, the wings pinch around an elliptical void. Planted terraces, a winter room and a round oculus open the tower to the sky.",
+          x: 46,
+          y: 39,
+          side: "right",
+        },
+        {
+          id: "wing",
+          number: "03",
+          label: "Fluted ivory wing",
+          title: "Fluted ivory wing",
+          body: "Two tapered wings of fluted ivory concrete and bronze fins rise from the quay, carrying the tower’s structure in one continuous grain.",
+          x: 37,
+          y: 63,
+          side: "left",
+        },
+        {
+          id: "plinth",
+          number: "04",
+          label: "Arrival hall",
+          title: "Arrival hall",
+          body: "At the quay the wings flare outward around a lit arrival hall, drawing ferries and foot traffic in beneath a single sheltering base.",
+          x: 56,
+          y: 85,
+          side: "right",
+        },
+      ],
+    },
+    book: {
+      heading: { before: "The tower, ", accent: "drawn", after: "." },
+      intro:
+        "Original drawings made for this book: how two fluted wings gather a lantern crown and hold a sky garden open forty floors above the quay.",
+      moves: {
+        title: "Four moves",
+        intro:
+          "The whole tower follows from four decisions — each one drawn here as a single diagram.",
+        items: [
+          {
+            index: "01",
+            title: "Two fluted wings",
+            body: "Two tapered ivory-and-bronze wings rise from the quay and lean inward, their fluted fins gathering the tower’s structure into one continuous grain.",
+          },
+          {
+            index: "02",
+            title: "A sky garden held open",
+            body: "Forty floors up the wings pinch around an elliptical void, carving a public garden and winter room out of the tower’s heart.",
+          },
+          {
+            index: "03",
+            title: "A lantern crown",
+            body: "Above the garden the wings flare again into an open lattice crown, gathering the top floors and lighting the harbour at night.",
+          },
+          {
+            index: "04",
+            title: "A harbour plinth",
+            body: "At the quay the wings flare outward to meet the water, drawing the arrival hall, ferries and plaza beneath a single sheltering base.",
+          },
+        ],
+      },
+      site: {
+        title: "A harbour quay",
+        paragraphs: [
+          "Highwater Tower stands on a broad quay at the harbour’s edge, its long axis turned to the water so the sky garden and crown face the open basin. Arrival is from the water by ferry and from the city on foot along the promenade.",
+          "The tower rises from a low plinth set back behind a still reflecting pool, leaving the quay’s promenade and ferry landing open to the public and holding the tower’s shadow off the water.",
+        ],
+        caption: "Figure 01 — Site plan",
+        alt: "Site plan of Highwater Tower on a harbour quay: the tower footprint stands behind a still reflecting pool, with the quay promenade and ferry landing along the harbour basin to the north, the public promenade arriving from the south, plaza trees and a service lane to the east.",
+      },
+      drawings: {
+        title: "Plans, section and elevation",
+        intro:
+          "The measured tower: two tapered wings flanking a glazed central shaft, pinched around the sky garden and gathered into a lantern crown.",
+        plan: {
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:500: the flared tower base encloses a central lift core and arrival hall between two curved fluted wing walls, with the projected sky garden ellipse above, the quay promenade and ferry landing to the north and the split reflecting pool and promenade approach to the south.",
+        },
+        section: {
+          caption: "Figure 03 — Long section A–A",
+          alt: "Long section at 1:500 through Highwater Tower: two tapered fluted wings rise from the quay, pinch around the elliptical sky garden at +168 metres and flare into an open lantern crown at +320 metres, with the glazed central shaft, arrival hall and reflecting pool at the base.",
+        },
+        elevation: {
+          caption: "Figure 04 — Harbour elevation",
+          alt: "Harbour elevation at 1:500: two fluted ivory wings curve inward around a glowing elliptical sky garden and rise to an open lattice lantern crown, flanking the glazed central shaft above a flared arrival portal and reflecting pool.",
+        },
+      },
+      assembly: {
+        title: "Built in four layers",
+        body: "The tower is assembled from four clear systems: an open lantern crown, an elliptical sky garden, two fluted wings around a glazed shaft, and the harbour plinth and reflecting pool.",
+        caption: "Figure 05 — Exploded axonometric",
+        alt: "Exploded axonometric showing four layers of Highwater Tower from top to bottom: the open lattice lantern crown, the elliptical sky garden with planted terraces, the two tapered fluted wings flanking the central glazed shaft, and the harbour plinth with arrival portal and reflecting pool.",
+        layers: [
+          {
+            index: "01",
+            name: "Lantern crown",
+            note: "An open lattice of bronze-anodised fins and low-iron glass over the top floors.",
+          },
+          {
+            index: "02",
+            name: "Sky garden",
+            note: "An elliptical public garden and winter room held between the wings at +168 m.",
+          },
+          {
+            index: "03",
+            name: "Fluted wings & shaft",
+            note: "Two tapered ivory concrete wings with bronze fins flanking the glazed central shaft.",
+          },
+          {
+            index: "04",
+            name: "Harbour plinth",
+            note: "A flared arrival hall, quay steps and a still reflecting pool at the water’s edge.",
+          },
+        ],
+      },
+    },
+    warmHour: {
+      caption:
+        "Blue hour inside the tower — the sky garden and lantern room hold the harbour’s last light.",
+      plates: [
+        {
+          mediaKey: "highwater-warm-a",
+          alt: "Warm-hour interior of Highwater Tower’s sky garden at blue hour — a round oculus opens to a deep blue evening sky above a sweeping fluted ivory concrete soffit, with layered planted terraces of olive-like trees, ferns and grasses on the left, a curved pale oak bench and honed stone table on the pale granite floor, and a tall bronze-mullioned glass wall on the right looking out over the harbour and distant quay lights.",
+        },
+        {
+          mediaKey: "highwater-warm-b",
+          alt: "Warm-hour interior of Highwater Tower’s top-floor lantern room at night — a sweeping diagrid crown of bronze-anodised fins arches overhead and down the right side, framing a tall glazed opening onto the night harbour with water reflections and scattered city lights; on the left a fluted ivory concrete wall carries a long pale oak banquette with cushions beside low stone tables, a pale oak armchair and a simple ceramic vessel on the dark honed granite floor.",
+        },
+      ],
+    },
+    materials: {
+      heading: { before: "A palette of ", accent: "fluted ivory & bronze", after: "." },
+      intro:
+        "Five finishes carry the tower, chosen to hold their calm from the quay to the crown.",
+      items: [
+        {
+          index: "01",
+          name: "Fluted ivory concrete",
+          use: "Wings, crown fins and edge beams",
+          swatch: "linear-gradient(135deg, #e7e1d5 0%, #c8bfad 100%)",
+        },
+        {
+          index: "02",
+          name: "Bronze-anodised fins",
+          use: "Wing flutes, mullions and lantern lattice",
+          swatch: "linear-gradient(135deg, #b0834f 0%, #6f4b26 100%)",
+        },
+        {
+          index: "03",
+          name: "Low-iron glass",
+          use: "Central shaft and lantern crown",
+          swatch: "linear-gradient(135deg, #b9cbd6 0%, #7f98a8 100%)",
+        },
+        {
+          index: "04",
+          name: "Honed harbour granite",
+          use: "Quay, plinth and arrival hall floor",
+          swatch: "linear-gradient(135deg, #b9b8b2 0%, #8b8c88 100%)",
+        },
+        {
+          index: "05",
+          name: "Pale oak",
+          use: "Hotel interiors and sky-garden seating",
+          swatch: "linear-gradient(135deg, #ddc7a4 0%, #b89a72 100%)",
+        },
+      ],
+      detail: {
+        title: "Sky-garden edge",
+        body: "The sky garden is cut clean into the tower: a 450 mm fluted ivory edge beam, a recessed bronze drainage channel and a low-iron glass balustrade that keeps the garden reading as an open void between the wings.",
+        caption: "Figure 06 — Sky-garden edge, typical section",
+        alt: "Typical section detail at 1:20 through the sky-garden edge at Highwater Tower: a 450 mm fluted ivory concrete edge beam beside a recessed bronze drainage channel, planter and planting, a low-iron glass balustrade in a bronze shoe, and a pale oak soffit beneath the slab.",
+      },
+    },
+    record: {
+      heading: { before: "The ", accent: "record", after: "." },
+      facts: [
+        { label: "Program", value: "Commercial & hospitality" },
+        { label: "Location", value: "Harbour" },
+        { label: "Year", value: "2028" },
+        { label: "Status", value: "In development" },
+        { label: "Client", value: "Harbourgate partnership" },
+        { label: "Height", value: "320 m" },
+        { label: "Floor area", value: "128,000 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        { role: "Structure, services and façade", name: "Halden & Roe" },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing: "A lantern above the harbour, with a garden in its heart.",
+    },
+  },
 };

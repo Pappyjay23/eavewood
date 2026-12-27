@@ -7,6 +7,14 @@ import {
   AshgroveSection,
   AshgroveSitePlan,
 } from "./ashgrove-sheets";
+import { HighwaterExploded, HighwaterMoveDiagram } from "./highwater-diagrams";
+import {
+  HighwaterDetail,
+  HighwaterElevation,
+  HighwaterFloorPlan,
+  HighwaterSection,
+  HighwaterSitePlan,
+} from "./highwater-sheets";
 import { NorthlightExploded, NorthlightMoveDiagram } from "./northlight-diagrams";
 import {
   NorthlightDetail,
@@ -38,6 +46,8 @@ export function FlagshipMoveDiagram({
       return <NorthlightMoveDiagram index={index} className={className} />;
     case "ashgrove-retreat":
       return <AshgroveMoveDiagram index={index} className={className} />;
+    case "highwater-tower":
+      return <HighwaterMoveDiagram index={index} className={className} />;
     default:
       return null;
   }
@@ -82,6 +92,20 @@ export function FlagshipBookDrawing({
           return <AshgroveExploded className={className} />;
       }
       return null;
+    case "highwater-tower":
+      switch (drawingId) {
+        case "site":
+          return <HighwaterSitePlan className={className} />;
+        case "plan":
+          return <HighwaterFloorPlan className={className} />;
+        case "section":
+          return <HighwaterSection className={className} />;
+        case "elevation":
+          return <HighwaterElevation className={className} />;
+        case "exploded":
+          return <HighwaterExploded className={className} />;
+      }
+      return null;
     default:
       return null;
   }
@@ -100,6 +124,8 @@ export function FlagshipDetailDrawing({
       return <NorthlightDetail className={className} />;
     case "ashgrove-retreat":
       return <AshgroveDetail className={className} />;
+    case "highwater-tower":
+      return <HighwaterDetail className={className} />;
     default:
       return null;
   }

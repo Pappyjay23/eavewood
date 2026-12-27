@@ -4,6 +4,11 @@ import ashgroveSketch01 from "@/assets/project-ashgrove-sketch-01.jpg";
 import ashgroveSketch02 from "@/assets/project-ashgrove-sketch-02.jpg";
 import ashgroveWarmA from "@/assets/project-ashgrove-warm-a.jpg";
 import ashgroveWarmB from "@/assets/project-ashgrove-warm-b.jpg";
+import highwaterReading from "@/assets/project-highwater-reading.jpg";
+import highwaterSketch01 from "@/assets/project-highwater-sketch-01.jpg";
+import highwaterSketch02 from "@/assets/project-highwater-sketch-02.jpg";
+import highwaterWarmA from "@/assets/project-highwater-warm-a.jpg";
+import highwaterWarmB from "@/assets/project-highwater-warm-b.jpg";
 import northlightReading from "@/assets/project-northlight-reading.jpg";
 import northlightSketch01 from "@/assets/project-northlight-sketch-01.jpg";
 import northlightSketch02 from "@/assets/project-northlight-sketch-02.jpg";
@@ -23,6 +28,11 @@ export const PROJECT_MEDIA = {
   "ashgrove-sketch-02": ashgroveSketch02,
   "ashgrove-warm-a": ashgroveWarmA,
   "ashgrove-warm-b": ashgroveWarmB,
+  "highwater-reading": highwaterReading,
+  "highwater-sketch-01": highwaterSketch01,
+  "highwater-sketch-02": highwaterSketch02,
+  "highwater-warm-a": highwaterWarmA,
+  "highwater-warm-b": highwaterWarmB,
   "northlight-reading": northlightReading,
   "northlight-sketch-01": northlightSketch01,
   "northlight-sketch-02": northlightSketch02,
