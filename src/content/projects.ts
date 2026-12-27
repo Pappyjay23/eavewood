@@ -44,26 +44,51 @@ export type ProjectSketch = {
   alt: string;
 };
 
+export type ProjectSketchesContent = {
+  heading: { before: string; accent: string; after: string };
+  intro: string;
+  items: ProjectSketch[];
+};
+
 export type ProjectWarmPlate = {
   mediaKey: string;
   alt: string;
 };
 
-export type ProjectChapter = {
+export type ProjectCompactDrawing = {
+  id: string;
+  caption: string;
+  alt: string;
+};
+
+export type ProjectCompactSpread = {
+  heading: { before: string; accent: string; after: string };
+  intro: string[];
+  drawings: ProjectCompactDrawing[];
+  facts: ProjectFact[];
+  credits: ProjectCredit[];
+  closing: string;
+};
+
+export type ProjectChapterBase = {
   slug: WorkProject["slug"];
-  tier: "flagship";
   cover: {
     /** One-sentence thesis on the overture. */
     thesis: string;
     /** Program kicker before the em dash, e.g. Civic & cultural. */
     kicker: string;
   };
-  /** 01 — First marks: loose studies placed directly after the Overture. */
-  sketches?: {
-    heading: { before: string; accent: string; after: string };
-    intro: string;
-    items: ProjectSketch[];
+  /** Warm-hour interlude plates — appears once the Flow plates are wired. */
+  warmHour?: {
+    caption: string;
+    plates: ProjectWarmPlate[];
   };
+};
+
+export type ProjectFlagshipChapter = ProjectChapterBase & {
+  tier: "flagship";
+  /** 01 — First marks: loose studies placed directly after the Overture. */
+  sketches?: ProjectSketchesContent;
   note: {
     heading: { before: string; accent: string; after: string };
     paragraphs: string[];
@@ -105,11 +130,6 @@ export type ProjectChapter = {
       layers: { index: string; name: string; note: string }[];
     };
   };
-  /** Warm-hour interlude plates — appears once the Flow plates are wired. */
-  warmHour?: {
-    caption: string;
-    plates: ProjectWarmPlate[];
-  };
   materials: {
     heading: { before: string; accent: string; after: string };
     intro: string;
@@ -129,10 +149,20 @@ export type ProjectChapter = {
   };
 };
 
+export type ProjectCompactChapter = ProjectChapterBase & {
+  tier: "compact";
+  /** Optional single First marks study placed after the Overture. */
+  sketches?: ProjectSketchesContent;
+  /** Single Daylight spread: drawing pair + facts + short copy. */
+  spread: ProjectCompactSpread;
+};
+
+export type ProjectChapter = ProjectFlagshipChapter | ProjectCompactChapter;
+
 /**
  * Stage 3 project-chapter canon drafts (pending user approval).
- * Only the proof chapter is wired for now; flagship and compact chapters are
- * added here as they are built. `work.ts` stays the single roster index.
+ * `work.ts` stays the single roster index; flagship and compact chapters are
+ * added here as they are built.
  */
 export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter>> = {
   "northlight-hall": {
@@ -388,6 +418,83 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
         { role: "Drawings and visualisation", name: "Eavewood Studio" },
       ],
       closing: "A civic room that keeps its light — and gives it back.",
+    },
+  },
+  "solstice-hall": {
+    slug: "solstice-hall",
+    tier: "compact",
+    cover: {
+      kicker: "Civic & cultural",
+      thesis:
+        "A concert hall in development: a single sweeping bronze crown lifts on four sculpted ivory supports above a glowing glass foyer on the estuary.",
+    },
+    sketches: {
+      heading: { before: "Before the crown, ", accent: "a line", after: "." },
+      intro:
+        "An early study for Solstice Hall. The single bronze crown, the four sculpted supports and the reflecting pool were already in place on the first sheet.",
+      items: [
+        {
+          index: "01",
+          title: "The crown at the water",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "solstice-sketch-01",
+          alt: "Graphite and charcoal perspective study of Solstice Hall from the reflecting pool — a single sweeping bronze crown lifts on four sculpted flared supports above a glowing glass foyer, with the still pool reflecting the crown and supports in the foreground and a flat estuary horizon behind.",
+        },
+      ],
+    },
+    spread: {
+      heading: { before: "A crown held on ", accent: "four points", after: "." },
+      intro: [
+        "Solstice Hall sits at the edge of the estuary, where the town meets the water and the evening sky opens wide. The brief asked for a concert hall that could hold a full orchestra and still feel like a public room.",
+        "The answer is a single bronze crown lifted on four sculpted ivory supports. Beneath it, a glazed foyer and hall glow at dusk; in front, a shallow reflecting pool carries the sky and the crown into the approach.",
+      ],
+      drawings: [
+        {
+          id: "section",
+          caption: "Figure 01 — Long section A–A",
+          alt: "Long section at 1:500 through Solstice Hall: a single sweeping bronze crown spans 68 metres over four sculpted ivory supports, sheltering a glazed foyer on either side of the raked concert hall and stage, with the reflecting pool at the left edge and the crown at +26.00 metres above the foyer floor.",
+        },
+        {
+          id: "plan",
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:500: the glazed foyer wraps the raked concert hall and stage between four sculpted ivory supports beneath the projected crown, with the reflecting pool and estuary edge to the west and the approach arriving from the south; the A–A section cut runs east–west through the hall.",
+        },
+      ],
+      facts: [
+        { label: "Program", value: "Civic & cultural" },
+        { label: "Location", value: "Estuary" },
+        { label: "Year", value: "2028" },
+        { label: "Status", value: "In development" },
+        { label: "Client", value: "Estuary arts trust" },
+        { label: "Seats", value: "1,600" },
+        { label: "Floor area", value: "5,400 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        {
+          role: "Structure, services and acoustics",
+          name: "Halden & Roe",
+        },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing: "One crown, four supports, and a foyer open to the estuary.",
+    },
+    warmHour: {
+      caption:
+        "Blue hour under the crown — bronze, ivory and glass hold the last of the estuary light.",
+      plates: [
+        {
+          mediaKey: "solstice-warm-a",
+          alt: "Warm-hour interior of Solstice Hall's glazed foyer at blue hour — four sculpted ivory supports flare up to a sweeping bronze crown soffit above a warm honed stone floor; through the glass wall on the left the raked oak seating of the concert hall is visible, while full-height glazing on the right looks onto the deep blue estuary.",
+        },
+        {
+          mediaKey: "solstice-warm-b",
+          alt: "Closer warm-hour view inside Solstice Hall — the curved bronze crown soffit sweeps overhead between flared sculpted ivory supports, with a tall glass wall on the left opening to the blue-hour estuary, glazed doors on the right revealing the raked concert hall seating, and a pale oak bench and desk in the foreground.",
+        },
+      ],
     },
   },
 };

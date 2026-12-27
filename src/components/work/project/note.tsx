@@ -1,4 +1,4 @@
-import type { ProjectChapter } from "@/content/projects";
+import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import { Reveal } from "./reveal";
 import { SectionKicker } from "./section-kicker";
@@ -9,7 +9,7 @@ export function ProjectNote({
   note,
 }: {
   number: string;
-  note: ProjectChapter["note"];
+  note: ProjectFlagshipChapter["note"];
 }) {
   return (
     <section

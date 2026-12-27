@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ProjectChapter } from "@/content/projects";
+import type { ProjectSketchesContent } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import { getProjectMedia } from "../project-media";
 import { BackToCoverLink } from "./back-to-cover-link";
@@ -16,7 +16,7 @@ export function ProjectSketches({
   sketches,
 }: {
   number: string;
-  sketches: NonNullable<ProjectChapter["sketches"]>;
+  sketches: ProjectSketchesContent;
 }) {
   return (
     <section
@@ -54,7 +54,11 @@ export function ProjectSketches({
           </div>
 
           <Reveal
-            className="mt-10 grid gap-8 md:grid-cols-2 lg:mt-12 lg:gap-x-10"
+            className={`mt-10 grid gap-8 lg:mt-12 ${
+              sketches.items.length > 1
+                ? "md:grid-cols-2 lg:gap-x-10"
+                : "max-w-190"
+            }`}
             stagger={0.08}
           >
             {sketches.items.map((item) => (
@@ -64,7 +68,11 @@ export function ProjectSketches({
                     src={getProjectMedia(item.imageKey)}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 767px) 100vw, 560px"
+                    sizes={
+                      sketches.items.length > 1
+                        ? "(max-width: 767px) 100vw, 560px"
+                        : "(max-width: 767px) 100vw, 760px"
+                    }
                     className="object-cover object-center"
                   />
                 </div>

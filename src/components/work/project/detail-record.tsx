@@ -1,4 +1,4 @@
-import type { ProjectChapter } from "@/content/projects";
+import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import { NorthlightDetail } from "../drawings/northlight-sheets";
 import { DrawingFigure } from "../drawings/primitives";
@@ -19,8 +19,8 @@ export function ProjectDetailRecord({
 }: {
   materialsNumber: string;
   recordNumber: string;
-  materials: ProjectChapter["materials"];
-  record: ProjectChapter["record"];
+  materials: ProjectFlagshipChapter["materials"];
+  record: ProjectFlagshipChapter["record"];
 }) {
   return (
     <section

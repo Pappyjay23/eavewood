@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { WorkProject } from "@/content/home";
-import type { ProjectChapter } from "@/content/projects";
+import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import {
   NorthlightExploded,
@@ -52,7 +52,7 @@ export function ProjectBook({
 }: {
   number: string;
   project: WorkProject;
-  book: ProjectChapter["book"];
+  book: ProjectFlagshipChapter["book"];
 }) {
   const projectName = `${project.title[0]} ${project.title[1]}`;
 

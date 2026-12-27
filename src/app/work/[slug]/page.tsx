@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectBook } from "@/components/work/project/book";
+import { ProjectCompactSpread } from "@/components/work/project/compact-spread";
 import { ProjectCover } from "@/components/work/project/cover";
 import { ProjectDetailRecord } from "@/components/work/project/detail-record";
 import { ProjectNext } from "@/components/work/project/next-project";
@@ -12,7 +13,7 @@ import { ProjectReading } from "@/components/work/project/reading";
 import { ProjectSketches } from "@/components/work/project/sketches";
 import { ProjectWarmHour } from "@/components/work/project/warm-hour";
 import { getProjectMedia } from "@/components/work/project-media";
-import { projectChapters } from "@/content/projects";
+import { projectChapters, type ProjectCompactChapter, type ProjectFlagshipChapter } from "@/content/projects";
 import { liveProjectSlugs } from "@/content/project-status";
 import { workProjects, type WorkProject } from "@/content/work";
 
@@ -29,7 +30,7 @@ export const instant = false;
 /**
  * Project chapters — only chapters with wired content are generated; other
  * /work/[slug] addresses resolve to the custom 404 until they ship.
- * Proof scope: Northlight Hall 01 (flagship).
+ * Live: Northlight Hall 01 (flagship) and Solstice Hall 02 (compact).
  */
 export function generateStaticParams() {
   return Object.keys(projectChapters).map((slug) => ({ slug }));
@@ -75,22 +76,65 @@ export default async function ProjectPage({
         }))
       : [];
   const hasWarm = warmPlates.length > 0;
-  const sketches =
-    chapter.sketches && chapter.sketches.items.length > 0
-      ? chapter.sketches
-      : null;
 
-  // Number the chapters that are actually present so First marks and Warm
-  // hour slot in cleanly as their Flow assets are wired.
-  let nextNumber = 1;
-  const takeNumber = () => String(nextNumber++).padStart(2, "0");
-  const sketchesNumber = sketches ? takeNumber() : null;
-  const noteNumber = takeNumber();
-  const readingNumber = takeNumber();
-  const bookNumber = takeNumber();
-  const warmNumber = hasWarm ? takeNumber() : null;
-  const materialsNumber = takeNumber();
-  const recordNumber = takeNumber();
+  // Flagship numbering is computed from the sections actually present so
+  // First marks and Warm hour slot in cleanly as their Flow assets arrive.
+  let flagship: {
+    sketches: ProjectFlagshipChapter["sketches"] | null;
+    sketchesNumber: string | null;
+    noteNumber: string;
+    readingNumber: string;
+    bookNumber: string;
+    warmNumber: string | null;
+    materialsNumber: string;
+    recordNumber: string;
+  } | null = null;
+  if (chapter.tier === "flagship") {
+    const sketches =
+      chapter.sketches && chapter.sketches.items.length > 0
+        ? chapter.sketches
+        : null;
+    let nextNumber = 1;
+    const takeNumber = () => String(nextNumber++).padStart(2, "0");
+    const sketchesNumber = sketches ? takeNumber() : null;
+    const noteNumber = takeNumber();
+    const readingNumber = takeNumber();
+    const bookNumber = takeNumber();
+    const warmNumber = hasWarm ? takeNumber() : null;
+    const materialsNumber = takeNumber();
+    const recordNumber = takeNumber();
+    flagship = {
+      sketches,
+      sketchesNumber,
+      noteNumber,
+      readingNumber,
+      bookNumber,
+      warmNumber,
+      materialsNumber,
+      recordNumber,
+    };
+  }
+
+  // Compact numbering: optional First marks study, the Daylight spread, then
+  // optional Warm hour. Absent sections drop out of the sequence.
+  let compact: {
+    sketches: ProjectCompactChapter["sketches"] | null;
+    sketchesNumber: string | null;
+    spreadNumber: string;
+    warmNumber: string | null;
+  } | null = null;
+  if (chapter.tier === "compact") {
+    const sketches =
+      chapter.sketches && chapter.sketches.items.length > 0
+        ? chapter.sketches
+        : null;
+    let nextNumber = 1;
+    const takeNumber = () => String(nextNumber++).padStart(2, "0");
+    const sketchesNumber = sketches ? takeNumber() : null;
+    const spreadNumber = takeNumber();
+    const warmNumber = hasWarm ? takeNumber() : null;
+    compact = { sketches, sketchesNumber, spreadNumber, warmNumber };
+  }
 
   return (
     <>
@@ -105,25 +149,64 @@ export default async function ProjectPage({
 
       <main id="main">
         <ProjectCover project={project} chapter={chapter} />
-        {sketches && sketchesNumber ? (
-          <ProjectSketches number={sketchesNumber} sketches={sketches} />
+
+        {chapter.tier === "flagship" && flagship ? (
+          <>
+            {flagship.sketches && flagship.sketchesNumber ? (
+              <ProjectSketches
+                number={flagship.sketchesNumber}
+                sketches={flagship.sketches}
+              />
+            ) : null}
+            <ProjectNote number={flagship.noteNumber} note={chapter.note} />
+            <ProjectReading
+              number={flagship.readingNumber}
+              reading={chapter.reading}
+            />
+            <ProjectBook
+              number={flagship.bookNumber}
+              project={project}
+              book={chapter.book}
+            />
+            {hasWarm && warmHour && flagship.warmNumber ? (
+              <ProjectWarmHour
+                number={flagship.warmNumber}
+                caption={warmHour.caption}
+                plates={warmPlates}
+              />
+            ) : null}
+            <ProjectDetailRecord
+              materialsNumber={flagship.materialsNumber}
+              recordNumber={flagship.recordNumber}
+              materials={chapter.materials}
+              record={chapter.record}
+            />
+          </>
         ) : null}
-        <ProjectNote number={noteNumber} note={chapter.note} />
-        <ProjectReading number={readingNumber} reading={chapter.reading} />
-        <ProjectBook number={bookNumber} project={project} book={chapter.book} />
-        {hasWarm && warmHour && warmNumber ? (
-          <ProjectWarmHour
-            number={warmNumber}
-            caption={warmHour.caption}
-            plates={warmPlates}
-          />
+
+        {chapter.tier === "compact" && compact ? (
+          <>
+            {compact.sketches && compact.sketchesNumber ? (
+              <ProjectSketches
+                number={compact.sketchesNumber}
+                sketches={compact.sketches}
+              />
+            ) : null}
+            <ProjectCompactSpread
+              number={compact.spreadNumber}
+              slug={project.slug}
+              spread={chapter.spread}
+            />
+            {hasWarm && warmHour && compact.warmNumber ? (
+              <ProjectWarmHour
+                number={compact.warmNumber}
+                caption={warmHour.caption}
+                plates={warmPlates}
+              />
+            ) : null}
+          </>
         ) : null}
-        <ProjectDetailRecord
-          materialsNumber={materialsNumber}
-          recordNumber={recordNumber}
-          materials={chapter.materials}
-          record={chapter.record}
-        />
+
         <ProjectNext nextProject={nextProject} prefetch={nextLive} />
       </main>
 

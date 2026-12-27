@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { ProjectChapter } from "@/content/projects";
+import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import { getProjectMedia } from "../project-media";
 import { Reveal } from "./reveal";
@@ -18,7 +18,7 @@ export function ProjectReading({
   reading,
 }: {
   number: string;
-  reading: ProjectChapter["reading"];
+  reading: ProjectFlagshipChapter["reading"];
 }) {
   const media = getProjectMedia(reading.imageKey);
   const [activeId, setActiveId] = useState(reading.annotations[0]?.id ?? "");

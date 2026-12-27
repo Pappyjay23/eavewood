@@ -1,0 +1,38 @@
+import type { WorkProject } from "@/content/home";
+import { DrawingFigure } from "./primitives";
+import { SolsticePlan, SolsticeSection } from "./solstice-sheets";
+
+/**
+ * Code-built drawing renderer for compact project chapters. Add each compact
+ * project's drawing ids here as its chapter ships.
+ */
+export function CompactProjectDrawing({
+  slug,
+  drawingId,
+  caption,
+  alt,
+}: {
+  slug: WorkProject["slug"];
+  drawingId: string;
+  caption: string;
+  alt: string;
+}) {
+  switch (slug) {
+    case "solstice-hall": {
+      const drawing =
+        drawingId === "section" ? (
+          <SolsticeSection className="block h-auto w-full" />
+        ) : drawingId === "plan" ? (
+          <SolsticePlan className="block h-auto w-full" />
+        ) : null;
+      if (!drawing) return null;
+      return (
+        <DrawingFigure caption={caption} alt={alt}>
+          {drawing}
+        </DrawingFigure>
+      );
+    }
+    default:
+      return null;
+  }
+}
