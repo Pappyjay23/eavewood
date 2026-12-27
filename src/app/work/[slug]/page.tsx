@@ -176,6 +176,7 @@ export default async function ProjectPage({
               />
             ) : null}
             <ProjectDetailRecord
+              slug={project.slug}
               materialsNumber={flagship.materialsNumber}
               recordNumber={flagship.recordNumber}
               materials={chapter.materials}

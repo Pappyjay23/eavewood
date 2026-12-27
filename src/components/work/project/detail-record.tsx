@@ -1,6 +1,7 @@
+import type { WorkProject } from "@/content/home";
 import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
-import { NorthlightDetail } from "../drawings/northlight-sheets";
+import { FlagshipDetailDrawing } from "../drawings/flagship-drawings";
 import { DrawingFigure } from "../drawings/primitives";
 import { Reveal } from "./reveal";
 import { SectionKicker } from "./section-kicker";
@@ -12,11 +13,13 @@ import { SectionKicker } from "./section-kicker";
  * cleanly while the warm-hour interlude awaits its Flow plates.
  */
 export function ProjectDetailRecord({
+  slug,
   materialsNumber,
   recordNumber,
   materials,
   record,
 }: {
+  slug: WorkProject["slug"];
   materialsNumber: string;
   recordNumber: string;
   materials: ProjectFlagshipChapter["materials"];
@@ -85,7 +88,10 @@ export function ProjectDetailRecord({
                 caption={materials.detail.caption}
                 alt={materials.detail.alt}
               >
-                <NorthlightDetail className="block h-auto w-full" />
+                <FlagshipDetailDrawing
+                  slug={slug}
+                  className="block h-auto w-full"
+                />
               </DrawingFigure>
             </Reveal>
             <Reveal className="lg:col-span-5 lg:pt-1" stagger={0.06}>

@@ -3,15 +3,9 @@ import type { WorkProject } from "@/content/home";
 import type { ProjectFlagshipChapter } from "@/content/projects";
 import { RAIL } from "@/lib/layout";
 import {
-  NorthlightExploded,
-  NorthlightMoveDiagram,
-} from "../drawings/northlight-diagrams";
-import {
-  NorthlightElevation,
-  NorthlightFloorPlan,
-  NorthlightSection,
-  NorthlightSitePlan,
-} from "../drawings/northlight-sheets";
+  FlagshipBookDrawing,
+  FlagshipMoveDiagram,
+} from "../drawings/flagship-drawings";
 import { DrawingFigure } from "../drawings/primitives";
 import { Reveal } from "./reveal";
 import { SectionKicker } from "./section-kicker";
@@ -110,7 +104,8 @@ export function ProjectBook({
                 <div key={move.index}>
                   <div className="rounded-[5px] border border-hairline bg-white p-3">
                     <div className="aspect-4/3 overflow-hidden rounded-xs bg-white">
-                      <NorthlightMoveDiagram
+                      <FlagshipMoveDiagram
+                        slug={project.slug}
                         index={index}
                         className="block h-full w-full"
                       />
@@ -136,7 +131,11 @@ export function ProjectBook({
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-10">
               <Reveal className="lg:col-span-8">
                 <DrawingFigure caption={book.site.caption} alt={book.site.alt}>
-                  <NorthlightSitePlan className="block h-auto w-full" />
+                  <FlagshipBookDrawing
+                    slug={project.slug}
+                    drawingId="site"
+                    className="block h-auto w-full"
+                  />
                 </DrawingFigure>
               </Reveal>
               <Reveal className="lg:col-span-4 lg:pt-1">
@@ -181,7 +180,11 @@ export function ProjectBook({
                   caption={book.drawings.plan.caption}
                   alt={book.drawings.plan.alt}
                 >
-                  <NorthlightFloorPlan className="block h-auto w-full" />
+                  <FlagshipBookDrawing
+                    slug={project.slug}
+                    drawingId="plan"
+                    className="block h-auto w-full"
+                  />
                 </DrawingFigure>
               </div>
               <div className="flex flex-col gap-8 lg:col-span-5">
@@ -189,13 +192,21 @@ export function ProjectBook({
                   caption={book.drawings.section.caption}
                   alt={book.drawings.section.alt}
                 >
-                  <NorthlightSection className="block h-auto w-full" />
+                  <FlagshipBookDrawing
+                    slug={project.slug}
+                    drawingId="section"
+                    className="block h-auto w-full"
+                  />
                 </DrawingFigure>
                 <DrawingFigure
                   caption={book.drawings.elevation.caption}
                   alt={book.drawings.elevation.alt}
                 >
-                  <NorthlightElevation className="block h-auto w-full" />
+                  <FlagshipBookDrawing
+                    slug={project.slug}
+                    drawingId="elevation"
+                    className="block h-auto w-full"
+                  />
                 </DrawingFigure>
               </div>
             </Reveal>
@@ -209,7 +220,11 @@ export function ProjectBook({
                   caption={book.assembly.caption}
                   alt={book.assembly.alt}
                 >
-                  <NorthlightExploded className="block h-auto w-full" />
+                  <FlagshipBookDrawing
+                    slug={project.slug}
+                    drawingId="exploded"
+                    className="block h-auto w-full"
+                  />
                 </DrawingFigure>
               </Reveal>
               <Reveal className="lg:col-span-5" stagger={0.06}>

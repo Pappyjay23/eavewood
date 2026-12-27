@@ -497,4 +497,257 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
       ],
     },
   },
+  "ashgrove-retreat": {
+    slug: "ashgrove-retreat",
+    tier: "flagship",
+    cover: {
+      kicker: "Hospitality",
+      thesis:
+        "A garden retreat of board-formed concrete and oak: one skylit living hall opens through a deep oak veranda onto a travertine terrace and olive garden.",
+    },
+    sketches: {
+      heading: { before: "Before the wall, ", accent: "a line", after: "." },
+      intro:
+        "Two early studies for Ashgrove Retreat. The folded concrete wall, the continuous slot skylight and the oak veranda were already in place on the first sheets.",
+      items: [
+        {
+          index: "01",
+          title: "The hall in the garden",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "ashgrove-sketch-01",
+          alt: "Graphite and charcoal perspective study of Ashgrove Retreat from the garden path — a tall board-formed concrete hall wall with a curved end sweeps over a deep oak-slatted veranda and pivot door, with a travertine terrace, low oak table and chairs, gravel court and stepping stones in the foreground and an olive tree at the left.",
+        },
+        {
+          index: "02",
+          title: "One room under the slot",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "ashgrove-sketch-02",
+          alt: "Loose graphite and charcoal three-quarter study of Ashgrove Retreat from above the garden — a board-formed concrete wall sweeps in from the left and folds up into the tall hall wall under a curved roof with a continuous clerestory slot, beside the oak-slatted veranda and terrace, with the low guest wing and an olive tree beyond.",
+        },
+      ],
+    },
+    note: {
+      heading: { before: "A room in the ", accent: "garden", after: "." },
+      paragraphs: [
+        "Ashgrove began with a plain brief: a retreat for six guests at the edge of an old olive garden, where the day’s light could be held in one room. The site slopes gently toward a gravel court, the garden already mature around it.",
+        "A single board-formed concrete wall sweeps in from the garden and folds upward into the tall wall of the living hall, lifting at the ridge into one continuous slot skylight. A deep oak-slatted veranda shades the terrace and guest wing, holding the hall between garden and room.",
+      ],
+    },
+    reading: {
+      heading: { before: "How the hall ", accent: "holds the day", after: "." },
+      intro:
+        "Four elements carry the idea — the slot skylight, the board-formed wall, the oak screen and the living hall beneath them.",
+      imageKey: "ashgrove-reading",
+      imageAlt:
+        "Ashgrove Retreat’s double-height living hall at golden hour — a blade of sunlight from the slot skylight drops down the board-formed concrete wall behind a curved bouclé sofa and travertine table, beside a wall of vertical honey-oak slats.",
+      caption:
+        "Ashgrove Retreat — the skylit living hall, looking toward the oak screen and garden threshold.",
+      annotations: [
+        {
+          id: "slot",
+          number: "01",
+          label: "Slot skylight",
+          title: "Slot skylight",
+          body: "A continuous slot along the ridge drops one clear blade of daylight down the board-formed wall, moving across the room with the sun.",
+          x: 58,
+          y: 9,
+          side: "right",
+        },
+        {
+          id: "concrete",
+          number: "02",
+          label: "Board-formed concrete",
+          title: "Board-formed concrete",
+          body: "The tall concrete wall carries the timber grain and tie holes of its formwork, rising from the garden wall to the roof in one cast.",
+          x: 42,
+          y: 34,
+          side: "left",
+        },
+        {
+          id: "oak",
+          number: "03",
+          label: "Oak slat screen",
+          title: "Oak slat screen",
+          body: "Vertical honey-oak slats line the wall beside the seating, catching the sunlight and softening the scale of the double-height room.",
+          x: 9,
+          y: 48,
+          side: "right",
+        },
+        {
+          id: "hall",
+          number: "04",
+          label: "Living hall",
+          title: "The living hall",
+          body: "A curved linen sofa and travertine table sit under the sun shaft, a quiet room for six guests to gather before dinner.",
+          x: 58,
+          y: 70,
+          side: "left",
+        },
+      ],
+    },
+    book: {
+      heading: { before: "The retreat, ", accent: "drawn", after: "." },
+      intro:
+        "Original drawings made for this book: how a concrete wall folds into a hall, lifts into a slot of sky and opens through an oak veranda to the garden.",
+      moves: {
+        title: "Four moves",
+        intro:
+          "The whole retreat follows from four decisions — each one drawn here as a single diagram.",
+        items: [
+          {
+            index: "01",
+            title: "A wall that folds",
+            body: "A board-formed concrete garden wall sweeps in from the court and folds upward into the tall wall of the living hall, one continuous cast.",
+          },
+          {
+            index: "02",
+            title: "A slot for the day",
+            body: "At the ridge the roof lifts open along one continuous slot skylight, dropping a blade of daylight down the concrete wall.",
+          },
+          {
+            index: "03",
+            title: "A veranda of oak",
+            body: "A deep oak-slatted veranda shades the travertine terrace, its pivot door drawing guests from garden to hall.",
+          },
+          {
+            index: "04",
+            title: "A room in the garden",
+            body: "The hall opens through the veranda to the olive court, while a low oak-roofed guest wing settles behind the garden wall.",
+          },
+        ],
+      },
+      site: {
+        title: "An olive garden",
+        paragraphs: [
+          "Ashgrove sits at the edge of a mature olive garden, its hall and guest wing set behind a sweeping concrete garden wall. Arrival is on foot over a gravel court and travertine stepping stones, with the garden held low around the buildings.",
+          "The hall turns its tall glazed side to the garden, while the veranda and terrace step down toward the olive tree and planting; the low guest wing rests to the west behind the wall.",
+        ],
+        caption: "Figure 01 — Site plan",
+        alt: "Site plan of Ashgrove Retreat in an olive garden: the living hall and veranda open south to a travertine terrace and gravel court, with the low guest wing to the west behind the sweeping concrete garden wall, olive trees around the garden and the approach arriving from the south.",
+      },
+      drawings: {
+        title: "Plans, section and elevation",
+        intro:
+          "The measured retreat: one tall living hall and veranda, with the low guest wing tucked behind the garden wall.",
+        plan: {
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:200: a 14 by 8 metre living hall under the projected skylight slot, opening through a glazed wall and pivot door to a 3 metre deep oak veranda and travertine terrace, with the low guest wing to the west and the gravel court and olive garden to the south.",
+        },
+        section: {
+          caption: "Figure 03 — Long section A–A",
+          alt: "Long section at 1:200 through the living hall, slot skylight, veranda and terrace: board-formed concrete wall and roof lift at +8.50 metres with a continuous slot skylight above the hall, oak slat screen inside, 3 metre veranda, terrace and low guest wing at the left.",
+        },
+        elevation: {
+          caption: "Figure 04 — Garden elevation",
+          alt: "Garden elevation at 1:200: the board-formed concrete wall sweeps up into the tall hall roof with its continuous clerestory slot above glazing and the oak-slatted veranda with pivot door, the low guest wing to the left and an olive tree to the right.",
+        },
+      },
+      assembly: {
+        title: "Built in four layers",
+        body: "The retreat is assembled from four clear systems: a board-formed concrete shell, a slot skylight, an oak veranda and joinery, and the glazed hall, guest wing and terrace.",
+        caption: "Figure 05 — Exploded axonometric",
+        alt: "Exploded axonometric showing four layers of Ashgrove Retreat from top to bottom: the folded board-formed concrete wall and roof, the continuous slot skylight, the oak-slatted veranda with pivot door, and the glazed living hall with low guest wing and travertine terrace.",
+        layers: [
+          {
+            index: "01",
+            name: "Concrete shell",
+            note: "Board-formed garden wall folding into the tall hall wall and roof.",
+          },
+          {
+            index: "02",
+            name: "Slot skylight",
+            note: "Continuous glazed slot along the ridge, set between concrete roof edges.",
+          },
+          {
+            index: "03",
+            name: "Oak veranda",
+            note: "Honey-oak slat screen, pivot door and veranda soffit.",
+          },
+          {
+            index: "04",
+            name: "Hall & guest wing",
+            note: "Low-iron glazing, travertine terrace and the low oak-roofed guest wing.",
+          },
+        ],
+      },
+    },
+    materials: {
+      heading: { before: "A palette of ", accent: "concrete & oak", after: "." },
+      intro:
+        "Five finishes carry the retreat, chosen to weather quietly in the garden.",
+      items: [
+        {
+          index: "01",
+          name: "Board-formed concrete",
+          use: "Garden wall, hall wall and roof",
+          swatch: "linear-gradient(135deg, #cfc8bb 0%, #a39b8c 100%)",
+        },
+        {
+          index: "02",
+          name: "Honey oak",
+          use: "Veranda slats, pivot door and joinery",
+          swatch: "linear-gradient(135deg, #cf9a5f 0%, #9c6a3c 100%)",
+        },
+        {
+          index: "03",
+          name: "Travertine",
+          use: "Terrace and hall floor",
+          swatch: "linear-gradient(135deg, #dccbb1 0%, #b9a586 100%)",
+        },
+        {
+          index: "04",
+          name: "Low-iron glass",
+          use: "Hall and guest wing glazing",
+          swatch: "linear-gradient(135deg, #c2d1cc 0%, #8fa6a0 100%)",
+        },
+        {
+          index: "05",
+          name: "Bronze anodised hardware",
+          use: "Door pulls and glazing beads",
+          swatch: "linear-gradient(135deg, #a37c4d 0%, #6f4f2a 100%)",
+        },
+      ],
+      detail: {
+        title: "Clerestory slot",
+        body: "The roof edge lifts into one continuous slot skylight: a 300 mm board-formed concrete upstand, a recessed bronze glazing bead and a 30 mm shadow gap that keeps the sky reading as a clean blade above the hall.",
+        caption: "Figure 06 — Clerestory slot, typical section",
+        alt: "Typical section detail at 1:20 through the clerestory slot at Ashgrove Retreat: a board-formed concrete roof slab with a 300 mm upstand, a recessed bronze-anodised glazing bead, low-iron glass slot, 30 mm shadow gap and oak soffit below.",
+      },
+    },
+    record: {
+      heading: { before: "The ", accent: "record", after: "." },
+      facts: [
+        { label: "Program", value: "Hospitality" },
+        { label: "Location", value: "Garden" },
+        { label: "Year", value: "2024" },
+        { label: "Status", value: "Completed 2024" },
+        { label: "Client", value: "Ashgrove family trust" },
+        { label: "Site", value: "1.6 ha" },
+        { label: "Floor area", value: "640 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        { role: "Structure and services", name: "Halden & Roe" },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing: "A room in the garden that keeps the day’s light.",
+    },
+    warmHour: {
+      caption:
+        "Golden hour into dusk — concrete, oak and glass hold the garden’s last light.",
+      plates: [
+        {
+          mediaKey: "ashgrove-warm-a",
+          alt: "Warm-hour interior of Ashgrove Retreat’s skylit living hall at golden hour — board-formed concrete walls rise to a continuous slot skylight with a blade of sunlight falling across the back wall, a wall of vertical honey-oak slats glows at the left, a curved bouclé sofa and travertine table sit on a pale travertine floor, and oak-framed doors on the right open through the veranda to the olive garden.",
+        },
+        {
+          mediaKey: "ashgrove-warm-b",
+          alt: "Warm-hour interior of Ashgrove Retreat’s living hall at blue hour — honey-oak slat walls and a concrete wall frame tall open oak pivot doors onto the slatted veranda, gravel court and olive tree in deep dusk, while warm interior light falls across the pale floor, curved bouclé sofa and travertine table in the foreground.",
+        },
+      ],
+    },
+  },
 };

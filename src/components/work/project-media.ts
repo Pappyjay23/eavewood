@@ -1,4 +1,9 @@
 import type { StaticImageData } from "next/image";
+import ashgroveReading from "@/assets/project-ashgrove-reading.jpg";
+import ashgroveSketch01 from "@/assets/project-ashgrove-sketch-01.jpg";
+import ashgroveSketch02 from "@/assets/project-ashgrove-sketch-02.jpg";
+import ashgroveWarmA from "@/assets/project-ashgrove-warm-a.jpg";
+import ashgroveWarmB from "@/assets/project-ashgrove-warm-b.jpg";
 import northlightReading from "@/assets/project-northlight-reading.jpg";
 import northlightSketch01 from "@/assets/project-northlight-sketch-01.jpg";
 import northlightSketch02 from "@/assets/project-northlight-sketch-02.jpg";
@@ -13,6 +18,11 @@ import solsticeWarmB from "@/assets/project-solstice-warm-b.jpg";
  * the shared work plates in ProjectVisual.
  */
 export const PROJECT_MEDIA = {
+  "ashgrove-reading": ashgroveReading,
+  "ashgrove-sketch-01": ashgroveSketch01,
+  "ashgrove-sketch-02": ashgroveSketch02,
+  "ashgrove-warm-a": ashgroveWarmA,
+  "ashgrove-warm-b": ashgroveWarmB,
   "northlight-reading": northlightReading,
   "northlight-sketch-01": northlightSketch01,
   "northlight-sketch-02": northlightSketch02,
