@@ -90,6 +90,7 @@ export function ProjectVisual({
         alt=""
         fill
         loading={preview || cover ? "eager" : "lazy"}
+        fetchPriority={cover ? "high" : undefined}
         sizes={
           preview
             ? "(max-width: 1023px) 100vw, 700px"

@@ -127,86 +127,123 @@ function ArtPicture({
  */
 export function HeroArt() {
   return (
-    <div
-      className="pointer-events-none absolute inset-0 z-0 font-sans"
-      style={maskVars}
-      data-hero-art
-      aria-hidden="false"
-    >
-      <div
-        className={`${FRAME} ${FEATHER} z-0`}
-        data-hero-scene
-        aria-hidden="true"
-      >
-        <ArtPicture
-          desktop={env.desktop}
-          portrait={env.portrait}
-          alt=""
-          eager
-        />
-      </div>
-
-      <div
-        className="pointer-events-none absolute inset-0 z-1 [background-image:var(--veil-h-role),var(--veil-v-role)]"
-        aria-hidden="true"
+    <>
+      {/* Preload the active aspect's environment + house before the body parse
+          reaches the <picture> elements; both are eager + high priority. */}
+      <link
+        rel="preload"
+        as="image"
+        media="(aspect-ratio >= 1)"
+        imageSrcSet={env.desktop.srcSet}
+        imageSizes={env.desktop.sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(aspect-ratio < 1)"
+        imageSrcSet={env.portrait.srcSet}
+        imageSizes={env.portrait.sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(aspect-ratio >= 1)"
+        imageSrcSet={house.desktop.srcSet}
+        imageSizes={house.desktop.sizes}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        media="(aspect-ratio < 1)"
+        imageSrcSet={house.portrait.srcSet}
+        imageSizes={house.portrait.sizes}
+        fetchPriority="high"
       />
 
       <div
-        className={`${WORDMARK_BASE} text-white`}
-        data-hero-wordmark
-        aria-hidden="true"
-      >
-        eave<em className={WORDMARK_EM}>wood</em>
-      </div>
-
-      <div
-        className={`${FRAME} ${FEATHER} z-3`}
-        data-hero-scene
-      >
-        <ArtPicture
-          desktop={house.desktop}
-          portrait={house.portrait}
-          alt={heroImageAlt}
-          eager
-        />
-        <div className={BOTTOM_FADE} aria-hidden="true" />
-      </div>
-
-      <div
-        className={`${FRAME} ${FEATHER} z-4`}
-        data-hero-scene
-        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 font-sans"
+        style={maskVars}
+        data-hero-art
+        aria-hidden="false"
       >
         <div
-          className={`${LIGHT_MASK} ${LIGHT_MASKS.living}`}
-          data-hero-light="living"
-        />
-        <div
-          className={`${LIGHT_MASK} ${LIGHT_MASKS.kitchen}`}
-          data-hero-light="kitchen"
-        />
-        <div
-          className={`${LIGHT_MASK} ${LIGHT_MASKS.reflection}`}
-          data-hero-light="reflection"
-        />
-      </div>
+          className={`${FRAME} ${FEATHER} z-0`}
+          data-hero-scene
+          aria-hidden="true"
+        >
+          <ArtPicture
+            desktop={env.desktop}
+            portrait={env.portrait}
+            alt=""
+            eager
+          />
+        </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-17.5 z-6">
-        <div className={`${RAIL} flex justify-end`}>
-          <p className={CAPTION} data-hero-caption>
-            <span className={LINE_MASK}>
-              <span className={LINE} data-hero-caption-line>
-                {caption.line1}
+        <div
+          className="pointer-events-none absolute inset-0 z-1 [background-image:var(--veil-h-role),var(--veil-v-role)]"
+          aria-hidden="true"
+        />
+
+        <div
+          className={`${WORDMARK_BASE} text-white`}
+          data-hero-wordmark
+          aria-hidden="true"
+        >
+          eave<em className={WORDMARK_EM}>wood</em>
+        </div>
+
+        <div
+          className={`${FRAME} ${FEATHER} z-3`}
+          data-hero-scene
+        >
+          <ArtPicture
+            desktop={house.desktop}
+            portrait={house.portrait}
+            alt={heroImageAlt}
+            eager
+          />
+          <div className={BOTTOM_FADE} aria-hidden="true" />
+        </div>
+
+        <div
+          className={`${FRAME} ${FEATHER} z-4`}
+          data-hero-scene
+          aria-hidden="true"
+        >
+          <div
+            className={`${LIGHT_MASK} ${LIGHT_MASKS.living}`}
+            data-hero-light="living"
+          />
+          <div
+            className={`${LIGHT_MASK} ${LIGHT_MASKS.kitchen}`}
+            data-hero-light="kitchen"
+          />
+          <div
+            className={`${LIGHT_MASK} ${LIGHT_MASKS.reflection}`}
+            data-hero-light="reflection"
+          />
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 top-17.5 z-6">
+          <div className={`${RAIL} flex justify-end`}>
+            <p className={CAPTION} data-hero-caption>
+              <span className={LINE_MASK}>
+                <span className={LINE} data-hero-caption-line>
+                  {caption.line1}
+                </span>
               </span>
-            </span>
-            <span className={LINE_MASK}>
-              <span className={LINE} data-hero-caption-line>
-                <em className={CAPTION_EM}>{caption.line2}</em>
+              <span className={LINE_MASK}>
+                <span className={LINE} data-hero-caption-line>
+                  <em className={CAPTION_EM}>{caption.line2}</em>
+                </span>
               </span>
-            </span>
-          </p>
+            </p>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
