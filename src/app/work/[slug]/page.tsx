@@ -15,6 +15,7 @@ import { ProjectWarmHour } from "@/components/work/project/warm-hour";
 import { getProjectMedia } from "@/components/work/project-media";
 import { projectChapters, type ProjectCompactChapter, type ProjectFlagshipChapter } from "@/content/projects";
 import { liveProjectSlugs } from "@/content/project-status";
+import { pageMetadata } from "@/lib/seo";
 import { workProjects, type WorkProject } from "@/content/work";
 
 /**
@@ -44,10 +45,11 @@ export async function generateMetadata({
   const project = workProjects.find((item) => item.slug === slug);
   const chapter = projectChapters[slug as WorkProject["slug"]];
   if (!project || !chapter) return {};
-  return {
+  return pageMetadata({
     title: `${project.title[0]} ${project.title[1]}`,
     description: chapter.cover.thesis,
-  };
+    path: `/work/${slug}`,
+  });
 }
 
 export default async function ProjectPage({

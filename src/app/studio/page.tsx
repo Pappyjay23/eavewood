@@ -9,11 +9,13 @@ import { StudioInvitation } from "@/components/studio/studio-invitation";
 import { StudioMethod } from "@/components/studio/studio-method";
 import { StudioTeam } from "@/components/studio/studio-team";
 import { studioContent } from "@/content/studio";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: studioContent.meta.title,
   description: studioContent.meta.description,
-};
+  path: "/studio",
+});
 
 /**
  * /studio — Night editorial chapter. Overture (warm interior plate + studio

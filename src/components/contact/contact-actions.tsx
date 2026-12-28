@@ -114,6 +114,15 @@ export function ContactActions({ address }: { address: string }) {
           {state === "copied" ? actions.copied : actions.copy}
         </button>
       </div>
+
+      <p
+        id="copy-address-note"
+        role="status"
+        aria-live="polite"
+        className="m-0 min-h-5 font-sans text-[12px] leading-5 text-muted"
+      >
+        {note}
+      </p>
     </div>
   );
 }

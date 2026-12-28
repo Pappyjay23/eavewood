@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { InvitationSection } from "@/components/home/invitation-section";
 import { MethodSection } from "@/components/home/method-section";
 import { OpeningSequence } from "@/components/home/opening-sequence";
@@ -7,6 +8,11 @@ import { WarmHourSection } from "@/components/home/warm-hour-section";
 import { WorkPreview } from "@/components/home/work-preview";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteConfig.url },
+};
 
 /**
  * Home — “From night, into light, and back again.”

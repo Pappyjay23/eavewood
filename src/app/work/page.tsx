@@ -5,10 +5,13 @@ import { WorkIndex } from "@/components/work/work-index";
 import { workIndex } from "@/content/work";
 import { RAIL } from "@/lib/layout";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: "Selected Work",
   description: workIndex.lead,
-};
+  path: "/work",
+});
 
 /**
  * /work — Night architectural register. Seven projects across civic,

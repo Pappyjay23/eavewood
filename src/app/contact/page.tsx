@@ -3,11 +3,13 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ContactClose } from "@/components/contact/contact-close";
 import { contactContent } from "@/content/contact";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: contactContent.meta.title,
   description: contactContent.meta.description,
-};
+  path: "/contact",
+});
 
 /**
  * /contact — Night quiet close. Typographic invitation, direct mailto address,
