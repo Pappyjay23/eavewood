@@ -1,4 +1,5 @@
 import type { WorkProject } from "@/content/home";
+import { CovePlan, CoveSection } from "./cove-sheets";
 import { DrawingFigure } from "./primitives";
 import { SolsticePlan, SolsticeSection } from "./solstice-sheets";
 
@@ -24,6 +25,20 @@ export function CompactProjectDrawing({
           <SolsticeSection className="block h-auto w-full" />
         ) : drawingId === "plan" ? (
           <SolsticePlan className="block h-auto w-full" />
+        ) : null;
+      if (!drawing) return null;
+      return (
+        <DrawingFigure caption={caption} alt={alt}>
+          {drawing}
+        </DrawingFigure>
+      );
+    }
+    case "cove-house": {
+      const drawing =
+        drawingId === "section" ? (
+          <CoveSection className="block h-auto w-full" />
+        ) : drawingId === "plan" ? (
+          <CovePlan className="block h-auto w-full" />
         ) : null;
       if (!drawing) return null;
       return (

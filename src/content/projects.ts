@@ -497,6 +497,80 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
       ],
     },
   },
+  "cove-house": {
+    slug: "cove-house",
+    tier: "compact",
+    cover: {
+      kicker: "Residential",
+      thesis:
+        "A cliff-edge residence of board-formed concrete and bronze: one deep cantilevered roof plane holds a two-storey glass living hall and lit infinity pool above the dark cove.",
+    },
+    sketches: {
+      heading: { before: "Before the plane, ", accent: "a line", after: "." },
+      intro:
+        "An early study for Cove House. The deep cantilevered roof plane, the two-storey glass hall, the faceted prow and the pool slab over the cove were already in place on the first sheet.",
+      items: [
+        {
+          index: "01",
+          title: "One plane over the cove",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "cove-sketch-01",
+          alt: "Graphite and charcoal perspective study of Cove House from the cliff side — the dark basalt cliff rises at the left, a deep cantilevered concrete roof plane projects across a two-storey glass living hall with slender mullions and a faceted glass prow at the right end, above a stone terrace and infinity pool slab cantilevered over the dark cove, with calm sea and horizon beyond.",
+        },
+      ],
+    },
+    spread: {
+      heading: { before: "One plane over the ", accent: "cove", after: "." },
+      intro: [
+        "Cove House sits on a basalt ledge at the mouth of a narrow cove, where the cliff drops straight into dark water and the evening sky opens to the horizon. The brief asked for a family house that could hold guests, weather and the view in one calm room.",
+        "The answer is one deep cantilevered concrete plane, cast with the grain of its timber formwork and carried on a slender line of columns. Beneath it, a two-storey glass living hall glows warm; in front, a lit infinity pool runs the length of the terrace and holds the sea at its edge.",
+      ],
+      drawings: [
+        {
+          id: "section",
+          caption: "Figure 01 — Long section A–A",
+          alt: "Long section at 1:200 through Cove House: a deep board-formed concrete roof plane cantilevers from the basalt cliff on the left across a two-storey glazed living hall with an upper gallery and faceted glass prow, over a stone terrace and lit infinity pool slab that projects out above the dark cove.",
+        },
+        {
+          id: "plan",
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:200: the basalt cliff edge lies to the west, the two-storey living hall sits beneath the projected roof plane with a stair, kitchen, dining table and lounge, a faceted glass prow points east into the cove, and a stone terrace with an infinity pool runs along the seaward south edge above the water.",
+        },
+      ],
+      facts: [
+        { label: "Program", value: "Residential" },
+        { label: "Location", value: "Coast" },
+        { label: "Year", value: "2025" },
+        { label: "Status", value: "Completed 2025" },
+        { label: "Client", value: "Private client" },
+        { label: "Site", value: "0.4 ha" },
+        { label: "Floor area", value: "620 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        { role: "Structure and services", name: "Halden & Roe" },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing: "One plane held over the cove — a single room for the weather and the view.",
+    },
+    warmHour: {
+      caption:
+        "Blue hour at the cove — warm glass and lit water hold the last of the day.",
+      plates: [
+        {
+          mediaKey: "cove-warm-a",
+          alt: "Warm-hour interior of Cove House’s double-height living hall at blue hour — a board-formed concrete wall with an upper gallery balustrade and a timber-lined ceiling glows with concealed light above a pale linen sofa, oak coffee table and rug, with an oak dining table behind; floor-to-ceiling bronze-framed glazing on the right looks onto the stone terrace, the lit infinity pool and the dark cove at dusk.",
+        },
+        {
+          mediaKey: "cove-warm-b",
+          alt: "Warm-hour exterior of Cove House from the stone terrace at blue hour — the lit infinity pool glows turquoise with a warm LED edge beside the two-storey glass living hall, its bronze mullions and warm interior visible beneath the deep cantilevered board-formed concrete roof plane, with the faceted glass prow projecting over the dark cove, the basalt cliff at the left and the sea horizon beyond.",
+        },
+      ],
+    },
+  },
   "ashgrove-retreat": {
     slug: "ashgrove-retreat",
     tier: "flagship",

@@ -30,8 +30,8 @@ export const instant = false;
 /**
  * Project chapters — only chapters with wired content are generated; other
  * /work/[slug] addresses resolve to the custom 404 until they ship.
- * Live: Northlight Hall 01 (flagship), Solstice Hall 02 (compact),
- * Ashgrove Retreat 03 (flagship) and Highwater Tower 04 (flagship).
+ * Live: Northlight Hall 01, Solstice Hall 02, Ashgrove Retreat 03,
+ * Highwater Tower 04 and Cove House 05.
  */
 export function generateStaticParams() {
   return Object.keys(projectChapters).map((slug) => ({ slug }));

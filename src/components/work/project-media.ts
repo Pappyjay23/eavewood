@@ -4,6 +4,9 @@ import ashgroveSketch01 from "@/assets/project-ashgrove-sketch-01.jpg";
 import ashgroveSketch02 from "@/assets/project-ashgrove-sketch-02.jpg";
 import ashgroveWarmA from "@/assets/project-ashgrove-warm-a.jpg";
 import ashgroveWarmB from "@/assets/project-ashgrove-warm-b.jpg";
+import coveSketch01 from "@/assets/project-cove-sketch-01.jpg";
+import coveWarmA from "@/assets/project-cove-warm-a.jpg";
+import coveWarmB from "@/assets/project-cove-warm-b.jpg";
 import highwaterReading from "@/assets/project-highwater-reading.jpg";
 import highwaterSketch01 from "@/assets/project-highwater-sketch-01.jpg";
 import highwaterSketch02 from "@/assets/project-highwater-sketch-02.jpg";
@@ -28,6 +31,9 @@ export const PROJECT_MEDIA = {
   "ashgrove-sketch-02": ashgroveSketch02,
   "ashgrove-warm-a": ashgroveWarmA,
   "ashgrove-warm-b": ashgroveWarmB,
+  "cove-sketch-01": coveSketch01,
+  "cove-warm-a": coveWarmA,
+  "cove-warm-b": coveWarmB,
   "highwater-reading": highwaterReading,
   "highwater-sketch-01": highwaterSketch01,
   "highwater-sketch-02": highwaterSketch02,
