@@ -6,7 +6,7 @@ import { ActionPill } from "@/components/ui/action-pill";
 import { Masthead } from "@/components/ui/masthead";
 import { liveRoutes, primaryCta, primaryNav } from "@/content/site";
 import { RAIL } from "@/lib/layout";
-import { SKIN_EVENT } from "@/lib/motion";
+import { SKIN_EVENT } from "@/lib/skin";
 import { MobileMenu } from "./mobile-menu";
 
 type Skin = "night" | "daylight";

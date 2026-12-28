@@ -6,8 +6,9 @@ import heroNight from "@/assets/hero-night-image.jpg";
 import { ActionPill } from "@/components/ui/action-pill";
 import { homeContent } from "@/content/home";
 import { liveRoutes, primaryCta } from "@/content/site";
-import { EASE_OUT, SCRUB, gsap } from "@/lib/motion";
+import { EASE_OUT, SCRUB, gsap, startPassed } from "@/lib/motion";
 import { RAIL } from "@/lib/layout";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 const { invitation } = homeContent;
 
@@ -19,8 +20,10 @@ export function InvitationSection() {
   const rootRef = useRef<HTMLElement>(null);
   const plateRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(rootRef);
 
   useEffect(() => {
+    if (!near) return;
     const root = rootRef.current;
     if (!root) return;
 
@@ -40,22 +43,24 @@ export function InvitationSection() {
           },
         },
       );
-      gsap.from(root.querySelectorAll("[data-inv]"), {
-        opacity: 0,
-        y: 16,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: EASE_OUT,
-        scrollTrigger: {
-          trigger: plateRef.current,
-          start: "top 78%",
-          once: true,
-        },
-      });
+      if (!startPassed(plateRef.current, 78)) {
+        gsap.from(root.querySelectorAll("[data-inv]"), {
+          opacity: 0,
+          y: 16,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: EASE_OUT,
+          scrollTrigger: {
+            trigger: plateRef.current,
+            start: "top 78%",
+            once: true,
+          },
+        });
+      }
     });
 
     return () => mm.revert();
-  }, []);
+  }, [near]);
 
   return (
     <section

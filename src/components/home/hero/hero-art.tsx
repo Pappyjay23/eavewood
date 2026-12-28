@@ -4,12 +4,12 @@ import heroEnvironment from "@/assets/hero-environment.jpg";
 import heroEnvironmentMobile from "@/assets/hero-environment-mobile.jpg";
 import heroHouse from "@/assets/hero-house.png";
 import heroHouseMobile from "@/assets/hero-house-mobile.png";
-import lightsDesktopLiving from "@/assets/lights-desktop-living.png";
-import lightsDesktopKitchen from "@/assets/lights-desktop-kitchen.png";
-import lightsDesktopReflection from "@/assets/lights-desktop-reflection.png";
-import lightsMobileLiving from "@/assets/lights-mobile-living.png";
-import lightsMobileKitchen from "@/assets/lights-mobile-kitchen.png";
-import lightsMobileReflection from "@/assets/lights-mobile-reflection.png";
+import lightsDesktopLiving from "@/assets/lights-desktop-living.webp";
+import lightsDesktopKitchen from "@/assets/lights-desktop-kitchen.webp";
+import lightsDesktopReflection from "@/assets/lights-desktop-reflection.webp";
+import lightsMobileLiving from "@/assets/lights-mobile-living.webp";
+import lightsMobileKitchen from "@/assets/lights-mobile-kitchen.webp";
+import lightsMobileReflection from "@/assets/lights-mobile-reflection.webp";
 import { heroImageAlt, homeContent } from "@/content/home";
 import { RAIL } from "@/lib/layout";
 import {

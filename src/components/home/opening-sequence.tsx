@@ -3,7 +3,8 @@
 import { Fragment, useEffect, useRef } from "react";
 import { homeContent } from "@/content/home";
 import { RAIL } from "@/lib/layout";
-import { emitSkinOverride, gsap } from "@/lib/motion";
+import { gsap } from "@/lib/motion";
+import { emitSkinOverride } from "@/lib/skin";
 import { SELECTED_WORK_HEADING_ID, SelectedWorkIndex } from "./selected-work";
 
 const { belief } = homeContent;

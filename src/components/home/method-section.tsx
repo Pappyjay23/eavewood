@@ -10,7 +10,9 @@ import {
   MOBILE_MOTION,
   SCRUB,
   gsap,
+  startPassed,
 } from "@/lib/motion";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 const { method } = homeContent;
 
@@ -27,8 +29,10 @@ export function MethodSection() {
   const siteRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const planRef = useRef<HTMLDivElement>(null);
+  const near = useNearViewport(rootRef);
 
   useEffect(() => {
+    if (!near) return;
     const root = rootRef.current;
     if (!root) return;
 
@@ -53,6 +57,7 @@ export function MethodSection() {
     };
 
     const revealRows = () => {
+      if (startPassed(listRef.current, 82)) return;
       gsap.from(root.querySelectorAll("[data-reveal]"), {
         opacity: 0,
         y: 20,
@@ -126,7 +131,7 @@ export function MethodSection() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [near]);
 
   return (
     <section

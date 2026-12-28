@@ -7,7 +7,12 @@ import { ActionPill } from "@/components/ui/action-pill";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { liveRoutes, primaryCta, primaryNav, siteFooter } from "@/content/site";
 import { RAIL } from "@/lib/layout";
-import { EASE_OUT, gsap } from "@/lib/motion";
+
+/** CSS cubic-béziers matching the GSAP eases used by the rest of the site. */
+const EASE_POWER2_OUT = "cubic-bezier(0.33, 1, 0.68, 1)";
+const EASE_POWER3_OUT = "cubic-bezier(0.25, 1, 0.5, 1)";
+const EASE_EXPO_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+const EASE_POWER2_IN = "cubic-bezier(0.32, 0, 0.67, 0)";
 
 type MobileMenuProps = {
   open: boolean;
@@ -17,14 +22,16 @@ type MobileMenuProps = {
 /**
  * Full-screen Night editorial index for screens below lg. Sits under the fixed
  * header (z-30 under z-40) so the masthead and Close trigger stay available.
- * GSAP handles the stagger; transform/opacity only; reduced motion is instant.
- * Focus moves to the first link on open, returns to the trigger via SiteHeader,
- * background content is made inert, scroll is locked, Escape / route change /
- * resizing to desktop closes.
+ * Native Web Animations handle the stagger (no GSAP in the global header);
+ * transform/opacity only; reduced motion is instant. Focus moves to the first
+ * link on open, returns to the trigger via SiteHeader, background content is
+ * made inert, scroll is locked, Escape / route change / resizing to desktop
+ * closes.
  */
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const animsRef = useRef<Animation[]>([]);
+  const runRef = useRef(0);
   const pathname = usePathname();
   const prevPathRef = useRef(pathname);
 
@@ -89,41 +96,92 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    tlRef.current?.kill();
+    runRef.current += 1;
+    const run = runRef.current;
+
+    const cancelAnims = () => {
+      for (const anim of animsRef.current) anim.cancel();
+      animsRef.current = [];
+    };
+    const setClosed = () => {
+      panel.style.visibility = "hidden";
+      panel.style.pointerEvents = "none";
+      panel.style.opacity = "0";
+      items.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(24px)";
+      });
+      if (foot) {
+        foot.style.opacity = "0";
+        foot.style.transform = "translateY(16px)";
+      }
+    };
+
+    cancelAnims();
 
     if (open) {
-      gsap.set(panel, { visibility: "visible", pointerEvents: "auto" });
+      panel.style.visibility = "visible";
+      panel.style.pointerEvents = "auto";
+
       if (reduced) {
-        gsap.set(panel, { opacity: 1 });
-        gsap.set(items, { opacity: 1, y: 0 });
-        if (foot) gsap.set(foot, { opacity: 1, y: 0 });
+        panel.style.opacity = "1";
+        items.forEach((el) => {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+        });
+        if (foot) {
+          foot.style.opacity = "1";
+          foot.style.transform = "translateY(0)";
+        }
       } else {
-        const tl = gsap.timeline();
-        tl.fromTo(
-          panel,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.28, ease: "power2.out" },
-        )
-          .fromTo(
-            items,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.06,
-              ease: "expo.out",
-            },
-            0.08,
-          )
-          .fromTo(
-            foot,
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.5, ease: EASE_OUT },
-            0.26,
+        // Let the animations own the values while open; inline styles reset on close.
+        panel.style.opacity = "";
+        const anims: Animation[] = [
+          panel.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 280,
+            easing: EASE_POWER2_OUT,
+            fill: "both",
+          }),
+        ];
+        items.forEach((el, index) => {
+          el.style.opacity = "";
+          el.style.transform = "";
+          anims.push(
+            el.animate(
+              [
+                { opacity: 0, transform: "translateY(24px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              {
+                duration: 550,
+                delay: 80 + index * 60,
+                easing: EASE_EXPO_OUT,
+                fill: "both",
+              },
+            ),
           );
-        tlRef.current = tl;
+        });
+        if (foot) {
+          foot.style.opacity = "";
+          foot.style.transform = "";
+          anims.push(
+            foot.animate(
+              [
+                { opacity: 0, transform: "translateY(16px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              {
+                duration: 500,
+                delay: 260,
+                easing: EASE_POWER3_OUT,
+                fill: "both",
+              },
+            ),
+          );
+        }
+        animsRef.current = anims;
       }
+
       const raf = requestAnimationFrame(() => {
         items[0]?.focus({ preventScroll: true });
       });
@@ -132,39 +190,69 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
     const wasVisible = panel.style.visibility === "visible";
     if (reduced || !wasVisible) {
-      gsap.set(panel, {
-        opacity: 0,
-        visibility: "hidden",
-        pointerEvents: "none",
-      });
-      gsap.set(items, { opacity: 0, y: 24 });
-      if (foot) gsap.set(foot, { opacity: 0, y: 16 });
+      setClosed();
       return;
     }
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(panel, {
-          visibility: "hidden",
-          pointerEvents: "none",
-        });
-        gsap.set(items, { opacity: 0, y: 24 });
-        if (foot) gsap.set(foot, { opacity: 0, y: 16 });
-      },
+    // Capture current values (possibly mid-open) before replacing the animations.
+    const read = (el: HTMLElement) => {
+      const cs = getComputedStyle(el);
+      return {
+        opacity: cs.opacity,
+        transform: cs.transform === "none" ? "translateY(0px)" : cs.transform,
+      };
+    };
+    const panelFrom = read(panel);
+    const itemFrom = items.map(read);
+    const footFrom = foot ? read(foot) : null;
+    cancelAnims();
+
+    const anims: Animation[] = [
+      panel.animate(
+        [{ opacity: panelFrom.opacity }, { opacity: 0 }],
+        {
+          duration: 200,
+          delay: 40,
+          easing: EASE_POWER2_IN,
+          fill: "both",
+        },
+      ),
+    ];
+    items.forEach((el, index) => {
+      anims.push(
+        el.animate([itemFrom[index], { opacity: 0, transform: "translateY(12px)" }], {
+          duration: 160,
+          delay: index * 15,
+          easing: EASE_POWER2_IN,
+          fill: "both",
+        }),
+      );
     });
-    tl.to(
-      items,
-      { opacity: 0, y: 12, duration: 0.16, stagger: 0.015, ease: "power2.in" },
-      0,
-    )
-      .to(foot, { opacity: 0, duration: 0.14, ease: "power2.in" }, 0)
-      .to(panel, { opacity: 0, duration: 0.2, ease: "power2.in" }, 0.04);
-    tlRef.current = tl;
+    if (foot && footFrom) {
+      anims.push(
+        foot.animate([footFrom, { opacity: 0, transform: "translateY(12px)" }], {
+          duration: 140,
+          easing: EASE_POWER2_IN,
+          fill: "both",
+        }),
+      );
+    }
+    animsRef.current = anims;
+    const panelClose = anims[0];
+    panelClose.finished
+      .then(() => {
+        if (runRef.current !== run) return;
+        cancelAnims();
+        setClosed();
+      })
+      .catch(() => {});
   }, [open]);
 
   useEffect(
     () => () => {
-      tlRef.current?.kill();
+      runRef.current += 1;
+      for (const anim of animsRef.current) anim.cancel();
+      animsRef.current = [];
     },
     [],
   );

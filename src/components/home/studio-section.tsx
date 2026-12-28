@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { homeContent } from "@/content/home";
-import { EASE_OUT, gsap } from "@/lib/motion";
+import { EASE_OUT, gsap, startPassed } from "@/lib/motion";
 import { RAIL } from "@/lib/layout";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 const { studio } = homeContent;
 
@@ -16,39 +17,45 @@ export function StudioSection() {
   const rootRef = useRef<HTMLElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const factsRef = useRef<HTMLUListElement>(null);
+  const near = useNearViewport(rootRef);
 
   useEffect(() => {
+    if (!near) return;
     const root = rootRef.current;
     if (!root) return;
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(headRef.current, {
-        opacity: 0,
-        y: 24,
-        duration: 0.6,
-        ease: EASE_OUT,
-        scrollTrigger: { trigger: root, start: "top 72%", once: true },
-      });
-      gsap.from(root.querySelectorAll("[data-rule]"), {
-        scaleX: 0,
-        duration: 0.5,
-        stagger: 0.07,
-        ease: EASE_OUT,
-        scrollTrigger: { trigger: factsRef.current, start: "top 84%", once: true },
-      });
-      gsap.from(root.querySelectorAll("[data-fact]"), {
-        opacity: 0,
-        y: 20,
-        duration: 0.55,
-        stagger: 0.07,
-        ease: EASE_OUT,
-        scrollTrigger: { trigger: factsRef.current, start: "top 84%", once: true },
-      });
+      if (!startPassed(root, 72)) {
+        gsap.from(headRef.current, {
+          opacity: 0,
+          y: 24,
+          duration: 0.6,
+          ease: EASE_OUT,
+          scrollTrigger: { trigger: root, start: "top 72%", once: true },
+        });
+      }
+      if (!startPassed(factsRef.current, 84)) {
+        gsap.from(root.querySelectorAll("[data-rule]"), {
+          scaleX: 0,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: EASE_OUT,
+          scrollTrigger: { trigger: factsRef.current, start: "top 84%", once: true },
+        });
+        gsap.from(root.querySelectorAll("[data-fact]"), {
+          opacity: 0,
+          y: 20,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: EASE_OUT,
+          scrollTrigger: { trigger: factsRef.current, start: "top 84%", once: true },
+        });
+      }
     });
 
     return () => mm.revert();
-  }, []);
+  }, [near]);
 
   return (
     <section

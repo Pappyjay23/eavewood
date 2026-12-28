@@ -48,6 +48,9 @@ export function WarmHourSection() {
   const capRef = useRef<HTMLParagraphElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
 
+  // Initialised immediately: this chapter is a pinned scroll stage, so its
+  // spacer must exist before a jump to the bottom (End key, scrollbar drag)
+  // so the document height is stable before deferred sections measure in.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;

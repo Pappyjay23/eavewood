@@ -17,12 +17,21 @@ export const DESKTOP_MOTION =
 export const MOBILE_MOTION =
   "(max-width: 1023px) and (prefers-reduced-motion: no-preference)";
 
-/** Header register override events (set/cleared by pinned chapter timelines). */
-export const SKIN_EVENT = "ew-skin-override";
-
-export function emitSkinOverride(value: "night" | "daylight" | null) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(SKIN_EVENT, { detail: value }));
+/**
+ * True when a trigger's `start: "top NN%"` line is already at or above the
+ * viewport line. Deferred timelines use this before creating one-shot reveals
+ * so a sudden jump past the trigger (End key, scrollbar drag, anchor) renders
+ * the settled state instead of leaving content hidden.
+ */
+export function startPassed(
+  trigger: Element | null,
+  topViewportPercent: number,
+): boolean {
+  if (!trigger) return false;
+  return (
+    trigger.getBoundingClientRect().top <=
+    window.innerHeight * (topViewportPercent / 100)
+  );
 }
 
 export { gsap, ScrollTrigger };
