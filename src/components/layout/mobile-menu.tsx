@@ -310,6 +310,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             href={primaryCta.href}
             variant="action"
             prefetch={liveRoutes.has(primaryCta.href)}
+            onClick={onClose}
           >
             {primaryCta.label}
           </ActionPill>
