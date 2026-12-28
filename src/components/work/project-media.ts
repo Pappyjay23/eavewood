@@ -20,6 +20,9 @@ import northlightWarmB from "@/assets/project-northlight-warm-b.jpg";
 import solsticeSketch01 from "@/assets/project-solstice-sketch-01.jpg";
 import solsticeWarmA from "@/assets/project-solstice-warm-a.jpg";
 import solsticeWarmB from "@/assets/project-solstice-warm-b.jpg";
+import tidecliffSketch01 from "@/assets/project-tidecliff-sketch-01.jpg";
+import tidecliffWarmA from "@/assets/project-tidecliff-warm-a.jpg";
+import tidecliffWarmB from "@/assets/project-tidecliff-warm-b.jpg";
 import windwardSketch01 from "@/assets/project-windward-sketch-01.jpg";
 import windwardWarmA from "@/assets/project-windward-warm-a.jpg";
 import windwardWarmB from "@/assets/project-windward-warm-b.jpg";
@@ -50,6 +53,9 @@ export const PROJECT_MEDIA = {
   "solstice-sketch-01": solsticeSketch01,
   "solstice-warm-a": solsticeWarmA,
   "solstice-warm-b": solsticeWarmB,
+  "tidecliff-sketch-01": tidecliffSketch01,
+  "tidecliff-warm-a": tidecliffWarmA,
+  "tidecliff-warm-b": tidecliffWarmB,
   "windward-sketch-01": windwardSketch01,
   "windward-warm-a": windwardWarmA,
   "windward-warm-b": windwardWarmB,

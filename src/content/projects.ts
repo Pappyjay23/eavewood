@@ -649,6 +649,81 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
       ],
     },
   },
+  "tidecliff-house": {
+    slug: "tidecliff-house",
+    tier: "compact",
+    cover: {
+      kicker: "Residential",
+      thesis:
+        "A cliffside residence of five stacked cantilevered terraces in ivory concrete and bronze glass, stepping down a basalt cliff to a lit waterfall and the dark sea.",
+    },
+    sketches: {
+      heading: { before: "Before the terraces, ", accent: "a line", after: "." },
+      intro:
+        "An early study for Tidecliff House. The five cantilevered concrete terraces, the glowing glass pavilions and the thin waterfall down the basalt cliff were already in place on the first sheet.",
+      items: [
+        {
+          index: "01",
+          title: "Five terraces down the cliff",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "tidecliff-sketch-01",
+          alt: "Graphite and charcoal perspective study of Tidecliff House from the sea — five stacked cantilevered concrete terraces with bronze-framed glass pavilions step down a dark basalt cliff on slender columns, the glass-fronted plunge pool projecting from the middle terrace with a thin waterfall falling down the rock into the sea below, and a low dusk horizon at the right.",
+        },
+      ],
+    },
+    spread: {
+      heading: { before: "Five terraces stepping down to the ", accent: "sea", after: "." },
+      intro: [
+        "Tidecliff House is set into a basalt headland on the wild coast, where the cliff falls sheer to the sea and the evening light strikes low across the water. The brief asked for a family house that could follow the rock down to the tide without ever turning its back on the horizon.",
+        "Five stacked terraces step down the cliff. Each is a single board-formed concrete slab cantilevered seaward over bronze-framed glazing, held by a slender line of columns, so every floor is a room and a terrace at once. Halfway down, a glass-edged plunge pool projects from the rock and spills a thin waterfall to the cove below; at the base, a last terrace rests just above the water.",
+      ],
+      drawings: [
+        {
+          id: "section",
+          caption: "Figure 01 — Long section A–A",
+          alt: "Long section at 1:200 through Tidecliff House: five board-formed concrete terraces and bronze-framed glass pavilions step down a basalt cliff toward the sea, supported on slender columns, with a glass-fronted plunge pool on the middle terrace spilling a thin waterfall down the rock to the dark water below.",
+        },
+        {
+          id: "plan",
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:200: the cantilevered concrete slab holds a glazed living pavilion with lounge, dining and stair on the cliff side and a broad terrace toward the sea, with a glass-fronted plunge pool projecting from the seaward edge, the basalt cliff to the west and the sea wrapping the east and south.",
+        },
+      ],
+      facts: [
+        { label: "Program", value: "Residential" },
+        { label: "Location", value: "Basalt coast" },
+        { label: "Year", value: "2023" },
+        { label: "Status", value: "Completed 2023" },
+        { label: "Client", value: "Private client" },
+        { label: "Site", value: "0.6 ha" },
+        { label: "Floor area", value: "780 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        { role: "Structure, services and façade", name: "Halden & Roe" },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing:
+        "Five terraces stepping down the cliff, with one thin waterfall and the sea at the foot.",
+    },
+    warmHour: {
+      caption:
+        "Dusk on the terraces — warm concrete and lit water hold the last light above the sea.",
+      plates: [
+        {
+          mediaKey: "tidecliff-warm-a",
+          alt: "Warm-hour interior of Tidecliff House’s living pavilion at dusk — a board-formed concrete wall with a linear fireplace and long pale oak bench sits beneath a timber-lined ceiling with concealed light, while floor-to-ceiling bronze-framed glazing opens onto the concrete terrace with glass balustrade, a glowing turquoise plunge pool at the right and the dusk sea fading from gold to deep blue.",
+        },
+        {
+          mediaKey: "tidecliff-warm-b",
+          alt: "Warm-hour exterior of Tidecliff House’s plunge pool terrace at blue hour — the cantilevered glass-fronted pool glows turquoise and spills a thin waterfall down the basalt cliff into the sea, with stacked glass pavilions glowing warm beneath deep concrete overhangs above, terracotta planters and a low oak bench on the stone deck, and the calm sea stretching to a low golden horizon.",
+        },
+      ],
+    },
+  },
   "ashgrove-retreat": {
     slug: "ashgrove-retreat",
     tier: "flagship",

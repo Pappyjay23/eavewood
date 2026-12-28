@@ -2,6 +2,7 @@ import type { WorkProject } from "@/content/home";
 import { CovePlan, CoveSection } from "./cove-sheets";
 import { DrawingFigure } from "./primitives";
 import { SolsticePlan, SolsticeSection } from "./solstice-sheets";
+import { TidecliffPlan, TidecliffSection } from "./tidecliff-sheets";
 import { WindwardPlan, WindwardSection } from "./windward-sheets";
 
 /**
@@ -54,6 +55,20 @@ export function CompactProjectDrawing({
           <WindwardSection className="block h-auto w-full" />
         ) : drawingId === "plan" ? (
           <WindwardPlan className="block h-auto w-full" />
+        ) : null;
+      if (!drawing) return null;
+      return (
+        <DrawingFigure caption={caption} alt={alt}>
+          {drawing}
+        </DrawingFigure>
+      );
+    }
+    case "tidecliff-house": {
+      const drawing =
+        drawingId === "section" ? (
+          <TidecliffSection className="block h-auto w-full" />
+        ) : drawingId === "plan" ? (
+          <TidecliffPlan className="block h-auto w-full" />
         ) : null;
       if (!drawing) return null;
       return (

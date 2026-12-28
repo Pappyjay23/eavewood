@@ -28,10 +28,8 @@ import { workProjects, type WorkProject } from "@/content/work";
 export const instant = false;
 
 /**
- * Project chapters — only chapters with wired content are generated; other
- * /work/[slug] addresses resolve to the custom 404 until they ship.
- * Live: Northlight Hall 01, Solstice Hall 02, Ashgrove Retreat 03,
- * Highwater Tower 04, Cove House 05 and Windward Tower 06.
+ * Project chapters — all seven chapters are live; only known slugs are
+ * generated, and any other /work/[slug] address resolves to the custom 404.
  */
 export function generateStaticParams() {
   return Object.keys(projectChapters).map((slug) => ({ slug }));
