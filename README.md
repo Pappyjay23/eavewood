@@ -4,7 +4,7 @@
 
 **Monumental buildings, made for the people who live in them.**
 
-An editorial architecture studio site — Home, Selected Work, seven project chapters, Studio and Contact — built as a design-engineering showcase.
+An editorial architecture studio site built to showcase beautiful structures and the ideas behind them.
 
 Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23)
 
@@ -97,7 +97,7 @@ npm run start     # serve the production build
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint + canonical Tailwind class check |
 | `npm run lint:tailwind` | Verify every Tailwind utility is canonical |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | Generate Next route types + `tsc --noEmit` |
 | `npm run test:e2e` | Playwright smoke suite (Chromium + WebKit) against the production build on port 3100 |
 
 To run the browser suite the first time:

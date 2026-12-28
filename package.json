@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint && node scripts/lint-tailwind.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint:tailwind": "node scripts/lint-tailwind.mjs",
     "test:e2e": "playwright test"
   },
