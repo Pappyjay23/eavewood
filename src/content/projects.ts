@@ -571,6 +571,84 @@ export const projectChapters: Partial<Record<WorkProject["slug"], ProjectChapter
       ],
     },
   },
+  "windward-tower": {
+    slug: "windward-tower",
+    tier: "compact",
+    cover: {
+      kicker: "Commercial",
+      thesis:
+        "A 240-metre twisting tower in development: champagne-bronze ribbons and blue glass rise together, turning with the bay wind.",
+    },
+    sketches: {
+      heading: { before: "Before the twist, ", accent: "a line", after: "." },
+      intro:
+        "An early study for Windward Tower. The twisting glass shaft, the two champagne-bronze ribbons and the slender spire were already turning on the first sheet.",
+      items: [
+        {
+          index: "01",
+          title: "Two ribbons turning",
+          medium: "Graphite and charcoal on paper",
+          imageKey: "windward-sketch-01",
+          alt: "Graphite and charcoal low-angle perspective study of Windward Tower — the tall twisting tower rises from the lower centre and tapers toward a slender spire, its rounded glass shaft wrapped by two sweeping champagne-bronze ribbons spiralling up the façade, with light construction and vanishing guides around it on warm sketch paper.",
+        },
+      ],
+    },
+    spread: {
+      heading: { before: "A tower that turns with the ", accent: "wind", after: "." },
+      intro: [
+        "Windward Tower stands at the mouth of the bay, where the harbour wind arrives off the water and the evening light runs gold across the lower floors. The brief asked for a slender commercial tower — offices above a public ground floor — that could answer the weather rather than hide from it.",
+        "The tower turns as it rises. Two champagne-bronze ribbons spiral up the blue glass shaft, wrapping the stack of floor plates, shading the west façade from the low sun and bringing the wind down to the podium. Each turn is a storey both open and sheltered — a balcony edge, a shading fin, a corner that leans into the breeze.",
+      ],
+      drawings: [
+        {
+          id: "section",
+          caption: "Figure 01 — Long section A–A",
+          alt: "Long section at 1:500 through Windward Tower: a 240-metre twisting glass shaft rises from a podium entrance on the bay plaza, its rotating floor plates turning between two champagne-bronze ribbons that spiral up the façade to a slender crown and spire, with dashed rays for the low western sun and arrows for the bay wind.",
+        },
+        {
+          id: "plan",
+          caption: "Figure 02 — Ground floor plan",
+          alt: "Ground floor plan at 1:500: the rounded twisting tower footprint sits on a paved bay plaza, its glass lobby wrapped by two bronze ribbon bands around a central lift core, with the main entry canopy to the south, a bay entry to the east, the bay promenade and bay water beyond, and the A–A section cut east–west.",
+        },
+      ],
+      facts: [
+        { label: "Program", value: "Commercial" },
+        { label: "Location", value: "Bay" },
+        { label: "Year", value: "2027" },
+        { label: "Status", value: "In development" },
+        { label: "Client", value: "Bayfront partnership" },
+        { label: "Height", value: "240 m" },
+        { label: "Floor area", value: "94,000 m²" },
+      ],
+      credits: [
+        {
+          role: "Architecture, interiors and landscape",
+          name: "Eavewood Studio",
+        },
+        {
+          role: "Structure, façade and wind engineering",
+          name: "Halden & Roe",
+        },
+        { role: "Drawings and visualisation", name: "Eavewood Studio" },
+      ],
+      closing:
+        "Two bronze ribbons, one turning shaft of glass — a tower that leans into the bay wind.",
+    },
+    warmHour: {
+      caption:
+        "Pale dusk over the bay — bronze ribbons and blue glass hold the last of the light.",
+      plates: [
+        {
+          mediaKey: "windward-warm-a",
+          alt: "Warm-hour interior of Windward Tower’s sky lobby at dusk — a sweeping fluted champagne-bronze ribbon curves across the ceiling and down the left with warm concealed light, above a pale oak bench, low stone tables and a curved stone reception desk; floor-to-ceiling bronze-framed glass on the right looks out over the bay at dusk with a low golden horizon and distant shore lights.",
+        },
+        {
+          mediaKey: "windward-warm-b",
+          alt: "Warm-hour exterior of Windward Tower’s sky terrace at blue hour — a deep fluted bronze ribbon arches overhead with a warm LED edge above a still curved reflecting pool, beside the glowing rounded glass curtain wall with pale lounge seating inside; a low oak bench and a tall ceramic planter with an olive tree stand on the stone deck, with the bay and a low warm horizon beyond.",
+        },
+      ],
+    },
+  },
   "ashgrove-retreat": {
     slug: "ashgrove-retreat",
     tier: "flagship",

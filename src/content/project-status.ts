@@ -8,4 +8,5 @@ export const liveProjectSlugs: ReadonlySet<string> = new Set([
   "ashgrove-retreat",
   "highwater-tower",
   "cove-house",
+  "windward-tower",
 ]);

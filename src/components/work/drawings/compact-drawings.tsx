@@ -2,6 +2,7 @@ import type { WorkProject } from "@/content/home";
 import { CovePlan, CoveSection } from "./cove-sheets";
 import { DrawingFigure } from "./primitives";
 import { SolsticePlan, SolsticeSection } from "./solstice-sheets";
+import { WindwardPlan, WindwardSection } from "./windward-sheets";
 
 /**
  * Code-built drawing renderer for compact project chapters. Add each compact
@@ -39,6 +40,20 @@ export function CompactProjectDrawing({
           <CoveSection className="block h-auto w-full" />
         ) : drawingId === "plan" ? (
           <CovePlan className="block h-auto w-full" />
+        ) : null;
+      if (!drawing) return null;
+      return (
+        <DrawingFigure caption={caption} alt={alt}>
+          {drawing}
+        </DrawingFigure>
+      );
+    }
+    case "windward-tower": {
+      const drawing =
+        drawingId === "section" ? (
+          <WindwardSection className="block h-auto w-full" />
+        ) : drawingId === "plan" ? (
+          <WindwardPlan className="block h-auto w-full" />
         ) : null;
       if (!drawing) return null;
       return (
