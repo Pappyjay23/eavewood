@@ -6,7 +6,7 @@
 
 An editorial architecture studio site built to showcase beautiful structures and the ideas behind them.
 
-Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23)
+[Live demo](https://eavewood-vp.vercel.app) · Built by [Peace Jinadu-Paul](https://github.com/Pappyjay23)
 
 </div>
 
